@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<title>СЦЕНА — MVP</title>
+<title>СЦЕНА</title>
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#09090b;color:#f5f5f5;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
@@ -477,6 +478,59 @@ body:before{
 #passRole.gta-role .label{font-size:10px;margin-bottom:3px;}
 #passRole.gta-role #passWarning{margin-top:5px;font-size:10px;}
 </style>
+<style>
+/* Telegram Mini App: preserve the v30 layout; account for the WebView and safe areas. */
+html.telegram-mini-app {
+  --scena-tg-height: 100vh;
+  --scena-tg-top: 0px;
+  --scena-tg-bottom: 0px;
+  --scena-tg-left: 0px;
+  --scena-tg-right: 0px;
+}
+html.telegram-mini-app .app {
+  min-height: var(--scena-tg-height);
+  padding-top: calc(20px + var(--scena-tg-top));
+  padding-bottom: calc(92px + var(--scena-tg-bottom));
+  padding-left: calc(16px + var(--scena-tg-left));
+  padding-right: calc(16px + var(--scena-tg-right));
+}
+html.telegram-mini-app .screen {
+  min-height: max(0px, calc(var(--scena-tg-height) - 112px - var(--scena-tg-top) - var(--scena-tg-bottom)));
+}
+html.telegram-mini-app .screen:not(.active) {
+  top: calc(20px + var(--scena-tg-top));
+  bottom: calc(92px + var(--scena-tg-bottom));
+  left: calc(16px + var(--scena-tg-left));
+  right: calc(16px + var(--scena-tg-right));
+}
+html.telegram-mini-app .bottom-nav {
+  bottom: calc(12px + var(--scena-tg-bottom));
+  width: min(560px,calc(100% - 26px - var(--scena-tg-left) - var(--scena-tg-right)));
+}
+html.telegram-mini-app .lang-switch {top:calc(12px + var(--scena-tg-top));right:calc(14px + var(--scena-tg-right));}
+html.telegram-mini-app #error {bottom:calc(14px + var(--scena-tg-bottom));}
+html.telegram-mini-app #passFlip {height:clamp(420px,calc(var(--scena-tg-height) - 145px - var(--scena-tg-top) - var(--scena-tg-bottom)),555px);}
+@media(max-width:520px){html.telegram-mini-app #passFlip {height:clamp(405px,calc(var(--scena-tg-height) - 135px - var(--scena-tg-top) - var(--scena-tg-bottom)),525px);}}
+</style>
+<style>
+/* v32: themed scene collections; shared by browser and Telegram. */
+.scene-collections{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.scene-folder{min-width:0;display:flex;align-items:center;text-align:left;gap:11px;width:100%;padding:11px 12px;border:1px solid #30283e;border-radius:14px;background:linear-gradient(125deg,#1a1524,#121218);color:#f5f5f5;min-height:70px;transition:border-color .16s,background .16s;}
+.scene-folder:hover,.scene-folder:focus-visible{border-color:#a78bfa;background:#21182e;}
+.scene-folder:active{transform:scale(.985);}
+.scene-folder.all-scenes{grid-column:1/-1;min-height:60px;background:#1a1526;}
+.scene-folder-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:11px;background:linear-gradient(145deg,#36244d,#20192d);font-size:23px;}
+.scene-folder-info{flex:1;min-width:0;}
+.scene-folder-info strong{display:block;font-size:14px;line-height:1.2;overflow-wrap:anywhere;}
+.scene-folder-info small{display:block;color:#a49aac;font-size:11px;line-height:1.3;margin-top:4px;}
+.scene-folder-arrow{font-size:21px;color:#a78bfa;flex:0 0 auto;}
+.scene-collection-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px;}
+.scene-collection-heading strong{font-size:14px;text-align:right;overflow-wrap:anywhere;}
+.scene-collection-back{border:0;border-radius:8px;background:#21182e;color:#c5afff;font-weight:800;font-size:12px;padding:8px 10px;white-space:nowrap;}
+.scene-selected{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 0 0;padding:10px 12px;border:1px solid #3d2c54;background:#171020;border-radius:10px;font-size:12px;color:#b8a9ce;}
+.scene-selected strong{color:#f2ecff;text-align:right;overflow-wrap:anywhere;}
+@media(max-width:520px){.scene-collections{grid-template-columns:1fr;}.scene-folder.all-scenes{grid-column:auto;}.scene-folder{min-height:64px;}}
+</style>
 </head>
 <body>
 <div class="lang-switch" aria-label="Language"><button class="lang-btn active" id="langRu" onclick="setLanguage('ru')">RU</button><button class="lang-btn" id="langEn" onclick="setLanguage('en')">EN</button></div>
@@ -523,7 +577,7 @@ body:before{
 <div class="number-row"><div><h3 id="setupPlayers">Игроки</h3><p style="margin:0" id="setupPlayersSub">Сколько человек играет?</p></div>
 <div class="stepper"><button onclick="changePlayers(-1)">−</button><div id="playerCount" class="count">4</div><button onclick="changePlayers(1)">+</button></div>
 </div></div>
-<div class="card"><h3 id="setupScene">Ситуация <span class="muted" style="font-size:12px;font-weight:700" id="setupVariants">10 вариантов</span></h3><button class="random-scene-btn" id="randomSceneBtn" onclick="randomScene()">🎲 <span id="randomSceneText">Случайная сцена</span></button><div id="sceneChoices" class="choice-grid"></div></div>
+<div class="card"><h3 id="setupScene">Ситуация <span class="muted" style="font-size:12px;font-weight:700" id="setupVariants">10 вариантов</span></h3><button class="random-scene-btn" id="randomSceneBtn" onclick="randomScene()">🎲 <span id="randomSceneText">Случайная сцена</span></button><div id="sceneCollections"></div><div id="sceneChoices" class="choice-grid"></div><div id="sceneSelected" class="scene-selected" aria-live="polite"></div></div>
 <div class="card"><h3 id="setupDifficulty">Сложность</h3><div id="difficultyChoices" class="choice-grid"></div></div>
 <div class="card"><h3 id="setupDuration">Длительность</h3><div id="durationChoices" class="choice-grid"></div></div>
 <div class="setup-summary" id="setupSummary">4 игрока · Магазин · Нормально · 3 минуты</div>
@@ -895,7 +949,7 @@ window.scrollTo(0,0);
 });
 };
 
-window.goSetup=function(){stopTimer();renderChoices();show("setup")};
+window.goSetup=function(){stopTimer();openCollection=null;renderChoices();show("setup")};
 
 function updateCredits(){const el=$("gameCredits");if(el)el.textContent=state.credits;localStorage.setItem("scena_credits",state.credits);localStorage.setItem("scena_games_played",state.gamesPlayed)}
 window.openReward=function(){$("rewardModal").classList.add("show")};
@@ -908,9 +962,44 @@ $("playerCount").textContent=state.players;
 if(currentScreen==="names")renderNames();
 };
 
+// v32 collections. Stable scene IDs, no changes to roles or events.
+const sceneCollections=[
+{id:"all",icon:"🎬",ru:["Все ситуации","Полная коллекция"],en:["All scenes","Full collection"],ids:null},
+{id:"friends",icon:"🏠",ru:["Свои люди","Друзья и семья"],en:["Among friends","Friends and family"],ids:["gta6","wedding"]},
+{id:"everyday",icon:"☕",ru:["Обычный день","Повседневные ситуации"],en:["An ordinary day","Everyday situations"],ids:["store","restaurant"]},
+{id:"work",icon:"💼",ru:["Взрослые дела","Работа и учёба"],en:["Grown-up business","Work and school"],ids:["interview","school","office"]},
+{id:"away",icon:"✈️",ru:["Не дома","Путешествия и поездки"],en:["Away from home","Travel and trips"],ids:["airport","hotel"]},
+{id:"wrong",icon:"⚡",ru:["Что-то пошло не так","Неожиданные обстоятельства"],en:["Something went wrong","Unexpected circumstances"],ids:["train","elevator"]},
+{id:"fantasy",icon:"🌌",ru:["А что, если…","Фантастика и абсурд"],en:["What if…","Fantasy and absurdity"],ids:[]}
+];
+let openCollection=null;
+function collectionScenes(collection,list){return collection.ids===null?list:list.filter(s=>collection.ids.includes(s.id));}
+function collectionText(collection){return collection[language==='en'?'en':'ru'];}
+function sceneCountLabel(n){if(language==='en')return n+' '+(n===1?'scene':'scenes');const mod=n%100;return n+' '+(mod>=11&&mod<=14?'сцен':n%10===1?'сцена':n%10>=2&&n%10<=4?'сцены':'сцен');}
+function renderSceneCollections(list){
+ const folders=$('sceneCollections'), choices=$('sceneChoices');
+ const active=sceneCollections.find(c=>c.id===openCollection);
+ const selected=list.find(s=>s.id===state.scene);
+ $('sceneSelected').innerHTML='<span>'+(language==='en'?'Selected scene':'Выбрана сцена')+'</span><strong>'+ (selected?selected.icon+' '+selected.title:'')+'</strong>';
+ const variants=$('setupVariants');if(variants)variants.textContent=sceneCountLabel(list.length);
+ if(!active||!collectionScenes(active,list).length){
+  openCollection=null;
+  folders.innerHTML='<div class="scene-collections">'+sceneCollections.filter(c=>collectionScenes(c,list).length).map(c=>{
+   const t=collectionText(c), count=collectionScenes(c,list).length;
+   return '<button type="button" class="scene-folder '+(c.id==='all'?'all-scenes':'')+'" onclick="openSceneCollection(\''+c.id+'\')"><span class="scene-folder-icon" aria-hidden="true">'+c.icon+'</span><span class="scene-folder-info"><strong>'+t[0]+'</strong><small>'+t[1]+' · '+sceneCountLabel(count)+'</small></span><span class="scene-folder-arrow" aria-hidden="true">›</span></button>';
+  }).join('')+'</div>';
+  choices.innerHTML='';return;
+ }
+ const members=collectionScenes(active,list), title=collectionText(active)[0];
+ folders.innerHTML='<div class="scene-collection-heading"><button type="button" class="scene-collection-back" onclick="closeSceneCollection()">'+(language==='en'?'← Collections':'← Коллекции')+'</button><strong>'+active.icon+' '+title+' · '+sceneCountLabel(members.length)+'</strong></div>';
+ choices.innerHTML=members.map(s=>'<button type="button" class="choice '+(state.scene===s.id?'active':'')+'" aria-pressed="'+(state.scene===s.id)+'" onclick="selectScene(\''+s.id+'\')"><strong>'+s.icon+' '+s.title+'</strong><small>'+s.prompt+'</small></button>').join('');
+}
+window.openSceneCollection=function(id){if(sceneCollections.some(c=>c.id===id)){openCollection=id;renderChoices();}};
+window.closeSceneCollection=function(){openCollection=null;renderChoices();};
+
 function renderChoices(){
 const list=language==='en'?Object.keys(scenesEN).map(id=>({id:id,icon:scenes.find(function(x){return x.id===id}).icon,title:scenesEN[id].title,prompt:scenesEN[id].prompt})):scenes;
-$("sceneChoices").innerHTML=list.map(function(s){return '<button class="choice '+(state.scene===s.id?"active":"")+'" onclick="selectScene(\''+s.id+'\')"><strong>'+s.icon+" "+s.title+'</strong><small>'+s.prompt+'</small></button>';}).join("");
+renderSceneCollections(list);
 const diff=language==='en'?[{id:"easy",title:"Easy",text:"Role + goal + personality"},{id:"normal",title:"Normal",text:"Adds a secret goal"},{id:"hard",title:"Hard",text:"Secret goal + restriction"}]:difficulties;
 $("difficultyChoices").innerHTML=diff.map(function(d){return '<button class="choice '+(state.difficulty===d.id?"active":"")+'" onclick="selectDifficulty(\''+d.id+'\')"><strong>'+d.title+'</strong><small>'+d.text+'</small></button>';}).join("");
 const dur=language==='en'?[{id:120,title:"2 minutes",text:"Quick round"},{id:180,title:"3 minutes",text:"Recommended"},{id:300,title:"5 minutes",text:"More improvisation"}]:durations;
@@ -920,7 +1009,7 @@ $("difficultyHint").innerHTML=hints[state.difficulty];
 const ss=$("setupSummary"); if(ss){const sc=language==='en'?scenesEN[state.scene]:scenes.find(function(x){return x.id===state.scene});const dn=language==='en'?({easy:"Easy",normal:"Normal",hard:"Hard"}[state.difficulty]):({easy:"Легко",normal:"Нормально",hard:"Жёстко"}[state.difficulty]);const mins=Math.round(state.duration/60);ss.textContent=(language==='en'?state.players+" players · ":state.players+" игрока · ")+sc.title+" · "+dn+" · "+mins+" "+(language==='en'?(mins===1?"minute":"minutes"):(mins===1?"минута":"минут"));}}
 
 
-window.randomScene=function(){const ids=scenes.map(function(s){return s.id});const pool=ids.filter(function(id){return id!==state.scene});const id=pool[Math.floor(Math.random()*pool.length)];state.scene=id;renderChoices();const btn=$("randomSceneBtn");if(btn){btn.animate([{transform:"scale(.98)"},{transform:"scale(1)"}],{duration:180,easing:"ease-out"});}};
+window.randomScene=function(){const ids=scenes.map(function(s){return s.id});const pool=ids.filter(function(id){return id!==state.scene});const id=pool[Math.floor(Math.random()*pool.length)];state.scene=id;openCollection=(sceneCollections.find(c=>c.ids&&c.ids.includes(id))||sceneCollections[0]).id;renderChoices();const btn=$("randomSceneBtn");if(btn){btn.animate([{transform:"scale(.98)"},{transform:"scale(1)"}],{duration:180,easing:"ease-out"});}};
 
 window.selectScene=function(id){state.scene=id;renderChoices()};
 window.selectDifficulty=function(id){state.difficulty=id;renderChoices()};
@@ -1130,11 +1219,46 @@ window.addEventListener("error",function(e){
 const box=$("error");box.textContent="Ошибка приложения: "+(e.message||"неизвестная ошибка");box.style.display="block";
 });
 
+applyLanguage();
 renderChoices();
 updateCredits();
-applyLanguage();
 syncNav(currentScreen);
 $("playerCount").textContent=state.players;
+})();
+</script>
+<script>
+/* Telegram integration. No bot token, accounts or user data collection. */
+(function () {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg || (tg.platform === 'unknown' && !tg.initData)) return;
+  const root = document.documentElement;
+  root.classList.add('telegram-mini-app');
+  function updateViewport() {
+    const h = Number(tg.viewportStableHeight) || window.innerHeight;
+    if (h > 0) root.style.setProperty('--scena-tg-height', h + 'px');
+    const safe = tg.safeAreaInset || {};
+    const content = tg.contentSafeAreaInset || {};
+    for (const edge of ['top', 'bottom', 'left', 'right']) {
+      const a = Math.max(0, Number(safe[edge]) || 0);
+      const b = Math.max(0, Number(content[edge]) || 0);
+      root.style.setProperty('--scena-tg-' + edge, (a + b) + 'px');
+    }
+  }
+  function tryCall(method, ...args) {
+    try { if (typeof tg[method] === 'function') tg[method](...args); }
+    catch (_) { /* Older clients may not support all optional methods. */ }
+  }
+  updateViewport();
+  tryCall('onEvent', 'viewportChanged', updateViewport);
+  tryCall('onEvent', 'safeAreaChanged', updateViewport);
+  tryCall('onEvent', 'contentSafeAreaChanged', updateViewport);
+  window.addEventListener('resize', updateViewport);
+  tryCall('setHeaderColor', '#09090b');
+  tryCall('setBackgroundColor', '#09090b');
+  tryCall('setBottomBarColor', '#09090b');
+  tryCall('ready');
+  tryCall('expand');
+  updateViewport();
 })();
 </script>
 </body>
