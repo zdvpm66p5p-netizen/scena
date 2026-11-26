@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>СЦЕНА</title>
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#09090b;color:#f5f5f5;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.app{width:min(760px,100%);min-height:100vh;margin:auto;padding:20px 16px 34px;position:relative;overflow:hidden}
+.screen{display:flex;position:absolute;inset:20px 16px 34px;min-height:calc(100vh - 54px);flex-direction:column;visibility:hidden;opacity:0;transform:translateX(105%);transition:transform .34s cubic-bezier(.22,.75,.2,1),opacity .22s ease;pointer-events:none}
+.screen.active{visibility:visible;opacity:1;transform:translateX(0);pointer-events:auto;position:relative;inset:auto;min-height:calc(100vh - 54px)}
+.screen.from-left{transform:translateX(-105%)}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-bottom:24px}
+.brand{font-size:20px;font-weight:900;letter-spacing:2px}
+.muted{color:#92929d}
+.back{border:0;background:transparent;color:#aaaab3;padding:8px 0;font-weight:800}
+.hero{margin:auto 0;padding:24px 0 38px}
+.logo{font-size:clamp(54px,14vw,92px);line-height:.9;font-weight:950;letter-spacing:-5px;margin-bottom:22px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:34px;line-height:1.04;margin-bottom:12px}
+h2{font-size:29px;line-height:1.08;margin-bottom:10px}
+h3{font-size:20px;margin-bottom:7px}
+p{color:#b0b0ba;line-height:1.45}
+.sub{font-size:17px;max-width:590px}
+.actions{display:grid;gap:11px;margin-top:25px}
+.btn{width:100%;min-height:54px;border:0;border-radius:14px;padding:14px 18px;background:#713cff;color:#fff;font-weight:900}
+.btn.secondary{background:#17171c;border:1px solid #2b2b33}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:#111115;border:1px solid #25252d;border-radius:18px;padding:19px;margin-bottom:13px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{text-align:left;border:1px solid #292930;background:#111115;color:#eee;border-radius:14px;padding:15px;min-height:70px}
+.choice.active{border-color:#8b5cf6;background:#1a1429;box-shadow:0 0 0 1px #8b5cf6 inset}
+.choice strong{display:block;margin-bottom:5px}
+.choice small{color:#9898a2;line-height:1.3}
+.number-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.name-list{display:grid;gap:10px;margin-top:14px}
+.name-input{width:100%;min-height:52px;border:1px solid #292930;background:#0d0d11;color:#f5f5f5;border-radius:14px;padding:14px 15px;font-size:17px;font-weight:700;outline:none}
+.name-input:focus{border-color:#8b5cf6;box-shadow:0 0 0 1px #8b5cf6 inset}
+.name-input::placeholder{color:#6f6f79}
+.names-note{font-size:13px;color:#858590;margin-top:8px}
+.stepper{display:flex;align-items:center;gap:13px}
+.stepper button{width:42px;height:42px;border-radius:50%;border:1px solid #303039;background:#19191f;color:#fff;font-size:22px}
+.count{min-width:28px;text-align:center;font-size:24px;font-weight:900}
+.footer{margin-top:auto;padding-top:18px}
+.pass{
+text-align:center;
+width:100%;
+max-width:560px;
+margin:auto;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+.pass-icon{
+width:72px;
+height:72px;
+flex:0 0 72px;
+border-radius:50%;
+background:#1d152d;
+border:1px solid #624394;
+display:grid;
+place-items:center;
+font-size:30px;
+margin:0 auto 20px;
+}
+.pass h2{
+width:100%;
+margin-bottom:8px;
+}
+.pass p{
+width:100%;
+max-width:430px;
+margin-left:auto;
+margin-right:auto;
+}
+#passCover > div[style]{
+width:100% !important;
+height:190px !important;
+margin:22px 0 !important;
+flex:0 0 190px;
+}
+.pass .btn{
+width:100%;
+max-width:560px;
+}
+.role-card{
+width:100%;
+background:#15111e;
+border:1px solid #704aaa;
+border-radius:20px;
+padding:22px;
+margin:18px 0;
+text-align:left;
+}
+.role-icon{text-align:center;font-size:48px}
+.role-name{text-align:center;font-size:28px;font-weight:950;margin:8px 0 20px}
+.secret-row{padding:14px 0;border-top:1px solid #30263d}
+.label{color:#aa8cdb;text-transform:uppercase;letter-spacing:.8px;font-size:11px;font-weight:900;margin-bottom:5px}
+.secret-value{line-height:1.42}
+.warning{font-size:13px}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px}
+.timer{font-size:43px;font-weight:950;letter-spacing:-2px}
+.scene-box{background:#111115;border:1px solid #292930;border-radius:18px;padding:19px;margin-bottom:13px}
+.event{min-height:145px;display:flex;flex-direction:column;justify-content:center;background:#191326;border:1px solid #69449e;border-radius:18px;padding:21px;margin:13px 0}
+.event-title{color:#a988dd;font-weight:900;text-transform:uppercase;font-size:11px;letter-spacing:1px;margin-bottom:9px}
+.event-text{font-size:21px;line-height:1.23;font-weight:900}
+.event-empty{color:#777781;font-size:16px}
+.vote-list{display:grid;gap:10px;margin-top:18px}
+.vote-btn{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid #292930;background:#111115;color:#fff;border-radius:14px;padding:17px;text-align:left}
+.vote-btn.selected{border-color:#8b5cf6;background:#1a1429}
+.result-row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #292930}
+.rank{font-size:21px;font-weight:900}.score{font-size:21px;font-weight:900}
+#error{display:none;position:fixed;left:14px;right:14px;bottom:14px;background:#28151a;border:1px solid #74333f;color:#ffdce2;padding:13px 15px;border-radius:12px;font-size:13px;z-index:50}
+@media(max-width:520px){.app{padding:18px 13px 28px}.choice-grid{grid-template-columns:1fr}h1{font-size:30px}.timer{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.screen{transition:none}}
+
+#passStage{width:100%;}
+#passFlip{width:100%;max-width:620px;height:min(560px,62vh);min-height:430px;margin:auto;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.2,1);}
+#passFlip.flipped{transform:rotateY(180deg)}
+#passCover,#passRole{box-sizing:border-box;width:100%;height:100%;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid #292930;border-radius:24px;background:linear-gradient(145deg,#111116,#0c0c11);padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+#passRole{transform:rotateY(180deg);}
+.pass-secret-title{font-size:12px;font-weight:900;letter-spacing:3px;color:#5d5d68;margin-bottom:22px}
+.pass-secret-text{font-size:15px;line-height:1.55;color:#9b9ba7;max-width:330px;margin:0 0 30px}
+.pass-show{appearance:none;border:0;background:none;color:#f7f7fa;font:inherit;font-size:17px;font-weight:900;cursor:pointer;padding:12px 18px;border-radius:12px;transition:background .2s,color .2s,transform .2s}
+.pass-show:hover{background:#17131f;color:#b99cff}
+.pass-show:active{transform:scale(.97)}
+@media(max-width:520px){#passFlip{max-width:100%;height:min(570px,68vh);min-height:430px}#passCover,#passRole{padding:24px 18px}.pass-secret-text{font-size:14px;margin-bottom:24px}}
+/* v13: revealed role uses one unified card; hide button stays outside */
+#passRole{border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;}
+.pass-role-card{box-sizing:border-box;width:100%;height:auto;max-height:calc(100% - 70px);overflow:auto;border:1px solid #7c3cff;border-radius:24px;background:linear-gradient(145deg,#171220,#0e0d13);padding:26px 30px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.22);}
+.pass-role-inner{width:100%;margin-top:12px;padding:0;background:transparent;border:0;}
+.pass-role-inner .role-icon{margin:0 auto 10px;}
+.pass-role-inner .role-name{margin-bottom:18px;}
+.pass-role-card #roleDetails{width:100%;text-align:left;}
+.pass-role-card #passWarning{margin:18px 0 0;max-width:560px;}
+#passHide{flex:0 0 auto;width:min(100%,620px);}
+@media(max-width:520px){.pass-role-card{padding:22px 18px 20px;max-height:calc(100% - 66px)}#passRole{gap:10px}.pass-role-inner .role-name{margin-bottom:14px}}
+
+
+/* ===== SCENA V6 VISUAL LAYER ===== */
+:root{
+  --bg:#07070a;
+  --panel:#101016;
+  --panel2:#14141c;
+  --line:#272733;
+  --purple:#7c3cff;
+  --purple2:#9a6bff;
+  --text:#f7f7fa;
+  --muted:#9696a3;
+}
+html,body{
+  background:
+    radial-gradient(900px 600px at 50% -15%,rgba(124,60,255,.13),transparent 62%),
+    radial-gradient(700px 500px at 110% 80%,rgba(124,60,255,.07),transparent 60%),
+    var(--bg);
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(500px 300px at 50% 45%,rgba(124,60,255,.035),transparent 70%);
+  animation:ambient 8s ease-in-out infinite alternate;
+}
+@keyframes ambient{
+  from{opacity:.55;transform:scale(1)}
+  to{opacity:1;transform:scale(1.04)}
+}
+.app{position:relative;z-index:1}
+.screen.active{animation:screenIn .34s cubic-bezier(.22,.75,.2,1)}
+@keyframes screenIn{
+  from{opacity:.2}
+  to{opacity:1}
+}
+.brand{
+  letter-spacing:3px;
+  font-size:18px;
+}
+.hero{
+  position:relative;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:220px;height:220px;
+  right:-90px;top:10px;
+  background:rgba(124,60,255,.12);
+  filter:blur(70px);
+  border-radius:50%;
+  pointer-events:none;
+}
+.logo{
+  position:relative;
+  z-index:1;
+  background:linear-gradient(180deg,#fff 15%,#c7b3ff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 0 45px rgba(124,60,255,.16);
+}
+.sub{color:#aaaab5}
+.card{
+  background:linear-gradient(180deg,rgba(20,20,27,.94),rgba(14,14,19,.94));
+  box-shadow:0 12px 35px rgba(0,0,0,.18);
+}
+.choice{
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.choice:hover{transform:translateY(-2px)}
+.choice:active{transform:scale(.985)}
+.choice.active{
+  background:linear-gradient(180deg,#21183a,#181323);
+  box-shadow:0 0 0 1px rgba(139,92,246,.7) inset,0 10px 30px rgba(86,42,160,.14);
+}
+.btn{
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 10px 28px rgba(82,38,180,.18);
+  transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
+}
+.btn:after{
+  content:"";
+  position:absolute;
+  left:-30%;top:0;
+  width:25%;height:100%;
+  background:rgba(255,255,255,.16);
+  transform:skewX(-18deg);
+  transition:left .5s ease;
+}
+.btn:hover{filter:brightness(1.08);box-shadow:0 14px 34px rgba(82,38,180,.25)}
+.btn:hover:after{left:120%}
+.btn:active{transform:scale(.975)}
+.pass{
+  position:relative;
+}
+.pass-icon{
+  box-shadow:0 0 0 8px rgba(124,60,255,.045),0 0 40px rgba(124,60,255,.14);
+  animation:softPulse 2.8s ease-in-out infinite;
+}
+@keyframes softPulse{
+  0%,100%{box-shadow:0 0 0 8px rgba(124,60,255,.045),0 0 35px rgba(124,60,255,.10)}
+  50%{box-shadow:0 0 0 12px rgba(124,60,255,.025),0 0 50px rgba(124,60,255,.18)}
+}
+.role-card{
+  background:
+    radial-gradient(500px 180px at 50% 0%,rgba(124,60,255,.10),transparent 70%),
+    linear-gradient(180deg,#17121f,#111016);
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.role-name{letter-spacing:-.5px}
+#passCover > div[style]{
+  box-shadow:inset 0 0 60px rgba(124,60,255,.025);
+}
+.game-head{position:relative}
+.timer{
+  min-width:112px;
+  text-align:right;
+  text-shadow:0 0 24px rgba(124,60,255,.22);
+}
+.scene-box{
+  background:linear-gradient(180deg,#121218,#0f0f14);
+}
+.event{
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 15px 45px rgba(70,30,140,.10);
+}
+.event:before{
+  content:"";
+  position:absolute;
+  width:160px;height:160px;
+  right:-60px;top:-70px;
+  background:rgba(124,60,255,.13);
+  filter:blur(30px);
+  border-radius:50%;
+}
+.event.pop{
+  animation:eventPop .38s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes eventPop{
+  0%{opacity:.4;transform:scale(.97) translateY(8px)}
+  60%{transform:scale(1.015)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+.vote-btn{
+  transition:transform .15s ease,border-color .15s ease,background .15s ease;
+}
+.vote-btn:hover{transform:translateX(3px)}
+.vote-btn:active{transform:scale(.99)}
+ .vote-btn.selected{
+  box-shadow:0 8px 25px rgba(86,42,160,.12);
+}
+.vote-player{background:linear-gradient(145deg,#15111f,#0f0f14);border:1px solid #3d2b59;border-radius:20px;padding:20px;margin-top:14px}.vote-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.vote-player-name{font-size:24px;font-weight:950}.vote-progress{font-size:11px;color:#858590;font-weight:900}.vote-criterion{padding:15px 0;border-top:1px solid #292733}.vote-question{font-size:15px;font-weight:900;line-height:1.3;margin-bottom:10px}.vote-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vote-option{border:1px solid #2a2a32;background:#111115;color:#ddd;border-radius:12px;padding:11px 10px;font-size:13px;font-weight:900}.vote-option.active{border-color:#8b5cf6;background:#1a1429;color:#fff;box-shadow:0 0 0 1px rgba(139,92,246,.35) inset}.vote-option.no.active{border-color:#6d4650;background:#21151a}@media(max-width:520px){.vote-player{padding:17px}.vote-player-name{font-size:21px}.vote-question{font-size:14px}.vote-option{font-size:12px;padding:10px 8px}}
+.result-row{
+  animation:resultIn .35s both;
+}
+.result-row:nth-child(2){animation-delay:.05s}
+.result-row:nth-child(3){animation-delay:.1s}
+.result-row:nth-child(4){animation-delay:.15s}
+.result-row:nth-child(5){animation-delay:.2s}
+@keyframes resultIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+
+/* ===== V9 NAV / MONETIZATION ===== */
+.bottom-nav{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 26px));display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px;background:rgba(15,15,21,.94);border:1px solid #292930;border-radius:18px;backdrop-filter:blur(12px);z-index:40;box-shadow:0 10px 35px rgba(0,0,0,.35)}
+.nav-btn{border:0;background:transparent;color:#888895;border-radius:13px;padding:9px 6px;font-size:12px;font-weight:900;transition:background .22s ease,color .22s ease,transform .22s ease}.nav-btn.active{background:#1a1429;color:#fff;transform:translateY(-1px)}.nav-btn:hover{color:#fff}.nav-icon{display:block;font-size:18px;margin-bottom:3px}
+.app{padding-bottom:92px}
+.monet-card{background:linear-gradient(145deg,#15111f,#0f0f14);border:1px solid #3d2b59;border-radius:18px;padding:20px;margin-top:16px}.credits{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #292930}.credits-num{font-size:25px;font-weight:950}.mini{font-size:12px;color:#9696a3;line-height:1.45}.reward-btn{margin-top:14px}
+#rewardModal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}#rewardModal.show{display:flex}.reward-box{width:min(430px,100%);background:#111115;border:1px solid #3d2b59;border-radius:22px;padding:24px;text-align:center;box-shadow:0 20px 70px rgba(0,0,0,.55)}.reward-ad{height:180px;border-radius:16px;background:#08080b;border:1px solid #272733;display:grid;place-items:center;color:#555560;font-weight:900;margin:18px 0}
+
+
+.hero-premium{padding-top:10px}.hero-kicker{display:block;color:#858590;font-size:11px;font-weight:500;letter-spacing:.5px;margin-bottom:20px}.logo{font-size:clamp(62px,16vw,104px);letter-spacing:-6px;text-shadow:0 0 50px rgba(124,60,255,.14)}.hero h1 span{color:#a98bdf}.hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:28px}.hero-meta div{background:rgba(16,16,22,.72);border:1px solid #25252d;border-radius:14px;padding:12px 10px;text-align:center}.hero-meta b{display:block;font-size:18px}.hero-meta span{display:block;color:#858590;font-size:10px;margin-top:3px;font-weight:800}.btn-main{min-height:60px;font-size:16px}.setup-summary{border:1px solid #30263e;background:#100d15;border-radius:14px;padding:13px 15px;color:#aaa0b9;font-size:12px;font-weight:800;text-align:center}.pass-flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.2,.75,.2,1)}.pass-flip.flipped{transform:rotateY(180deg)}.pass-face{position:absolute!important;inset:0;width:100%;height:100%;max-width:100%;margin:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}.pass-front{transform:rotateY(0deg)}.pass-back{transform:rotateY(180deg);display:flex!important;justify-content:center}#passCover{justify-content:center}@media(max-width:520px){.hero-meta{margin-top:22px}.hero-meta div{padding:10px 6px}.hero-meta span{font-size:9px}.setup-summary{font-size:11px}}
+
+/* ===== LANGUAGE SWITCH ===== */
+.lang-switch{position:fixed;top:12px;right:14px;z-index:80;display:flex;align-items:center;gap:2px;padding:3px;background:rgba(15,15,21,.94);border:1px solid #292930;border-radius:12px;backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.lang-btn{border:0;background:transparent;color:#777782;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:900;letter-spacing:.6px}.lang-btn.active{background:#1a1429;color:#fff}.screen .top{padding-right:82px}
+.random-scene-btn{width:100%;margin:0 0 12px;padding:13px 16px;border:1px solid #5b3b8f;border-radius:14px;background:#171021;color:#f5f5f5;font:inherit;font-weight:900;cursor:pointer;transition:transform .16s ease,background .16s ease,border-color .16s ease;display:flex;align-items:center;justify-content:center;gap:8px}.random-scene-btn:hover{background:#1d1529;border-color:#7c3cff;transform:translateY(-1px)}.random-scene-btn:active{transform:translateY(1px)}</style>
+<style>
+/* v14: compact role card, mask outside the frame, no scrolling */
+.pass-stage-compact{position:relative;flex:1;display:flex;min-height:0;perspective:1200px;align-items:center;justify-content:center;padding-top:34px;overflow:visible;}
+.pass-mask{position:absolute;z-index:5;top:0;left:50%;transform:translate(-50%,-42%);width:54px;height:54px;border-radius:50%;background:#1d152d;border:1px solid #624394;display:grid;place-items:center;font-size:25px;box-shadow:0 0 28px rgba(124,60,255,.16);}
+#passFlip{width:100%;max-width:680px;height:clamp(390px,calc(100vh - 165px),510px);min-height:0;margin:0 auto;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.2,1);}
+#passCover,#passRole{padding:20px 28px;border-radius:24px;}
+#passCover h2,#passRole h2{font-size:27px;margin:0 0 6px;}
+#passCover .pass-secret-title{margin-bottom:12px;font-size:10px;letter-spacing:2.5px;}
+#passCover .pass-secret-text{font-size:13px;line-height:1.35;margin:0 0 12px;max-width:330px;}
+#passCover .pass-show{font-size:15px;padding:8px 14px;}
+.pass-role-card{height:100%;max-height:none;overflow:hidden;padding:22px 28px 16px;border-radius:24px;}
+.pass-role-inner{margin-top:7px;}
+.pass-role-inner .role-icon{font-size:38px;margin:0 auto 5px;}
+.pass-role-inner .role-name{font-size:27px;margin-bottom:11px;}
+.pass-role-card #roleDetails{width:100%;}
+.pass-role-card .secret-row{padding:9px 0;}
+.pass-role-card .label{font-size:10px;letter-spacing:.8px;margin-bottom:4px;}
+.pass-role-card .secret-value{font-size:15px;line-height:1.3;}
+.pass-role-card #passWarning{font-size:11px;line-height:1.3;margin:10px 0 0;max-width:560px;color:#858590;}
+#passHide{width:min(100%,620px);margin-top:8px;min-height:44px;font-size:14px;}
+@media(max-width:520px){
+  .pass-stage-compact{padding-top:30px;}
+  .pass-mask{width:52px;height:52px;font-size:24px;}
+  #passFlip{height:clamp(370px,calc(100vh - 155px),475px);}
+  #passCover,#passRole{padding:17px 19px;}
+  #passCover h2,#passRole h2{font-size:25px;}
+  .pass-role-card{padding:18px 19px 14px;}
+  .pass-role-inner .role-icon{font-size:34px;}
+  .pass-role-inner .role-name{font-size:25px;margin-bottom:8px;}
+  .pass-role-card .secret-row{padding:7px 0;}
+  .pass-role-card .label{font-size:9.5px;margin-bottom:3px;}
+  .pass-role-card .secret-value{font-size:13.5px;line-height:1.25;}
+  .pass-role-card #passWarning{font-size:10px;margin-top:7px;}
+  #passHide{margin-top:7px;min-height:43px;}
+}
+/* v15: expanded role card, no extra subtitle */
+.pass-stage-compact{padding-top:24px;}
+.pass-mask{transform:translate(-50%,-48%);}
+#passFlip{height:clamp(420px,calc(100vh - 145px),555px);}
+#passRole{gap:10px;padding:0;}
+.pass-role-card{height:auto;flex:1;min-height:0;padding:24px 30px 20px;}
+.pass-role-inner{margin-top:2px;}
+.pass-role-inner .role-icon{font-size:42px;margin-bottom:6px;}
+.pass-role-inner .role-name{font-size:29px;margin-bottom:13px;}
+.pass-role-card .secret-row{padding:10px 0;}
+.pass-role-card .label{font-size:10.5px;margin-bottom:5px;}
+.pass-role-card .secret-value{font-size:16px;line-height:1.32;}
+.pass-role-card #passWarning{font-size:11.5px;line-height:1.32;margin-top:11px;}
+#passHide{margin-top:9px;min-height:46px;}
+@media(max-width:520px){
+ .pass-stage-compact{padding-top:22px;}
+ .pass-mask{transform:translate(-50%,-50%);}
+ #passFlip{height:clamp(405px,calc(100vh - 135px),525px);}
+ .pass-role-card{padding:21px 20px 17px;}
+ .pass-role-inner .role-icon{font-size:38px;}
+ .pass-role-inner .role-name{font-size:27px;margin-bottom:10px;}
+ .pass-role-card .secret-row{padding:8px 0;}
+ .pass-role-card .label{font-size:10px;margin-bottom:4px;}
+ .pass-role-card .secret-value{font-size:15px;line-height:1.28;}
+ .pass-role-card #passWarning{font-size:10.5px;margin-top:8px;}
+ #passHide{margin-top:7px;min-height:44px;}
+}
+</style>
+
+<style>
+/* v16: proportional role card typography + full-height spacing */
+.pass-role-card{
+  height:100%;
+  max-height:none;
+  overflow:hidden;
+  box-sizing:border-box;
+  padding:clamp(20px,3vh,30px) clamp(24px,4vw,34px) clamp(18px,2.5vh,24px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.pass-role-card > h2{
+  flex:0 0 auto;
+  font-size:clamp(24px,3vw,29px);
+  line-height:1.1;
+  margin:0 0 clamp(8px,1.5vh,14px);
+}
+.pass-role-inner{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+}
+.pass-role-inner .role-icon{
+  flex:0 0 auto;
+  font-size:clamp(34px,4.5vw,42px);
+  line-height:1;
+  margin:0 auto clamp(5px,1vh,9px);
+}
+.pass-role-inner .role-name{
+  flex:0 0 auto;
+  font-size:clamp(28px,4vw,34px);
+  line-height:1.05;
+  margin:0 0 clamp(10px,2vh,18px);
+  letter-spacing:-.7px;
+}
+.pass-role-card #roleDetails{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-evenly;
+}
+.pass-role-card .secret-row{
+  flex:1 1 0;
+  min-height:0;
+  padding:clamp(9px,1.5vh,15px) 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border-top:1px solid #30283d;
+}
+.pass-role-card .label{
+  font-size:clamp(10px,1.5vw,12px);
+  line-height:1.1;
+  letter-spacing:1px;
+  margin-bottom:clamp(5px,1vh,8px);
+}
+.pass-role-card .secret-value{
+  font-size:clamp(16px,2vw,18px);
+  line-height:1.38;
+  letter-spacing:-.1px;
+}
+.pass-role-card #passWarning{
+  flex:0 0 auto;
+  font-size:clamp(10px,1.4vw,12px);
+  line-height:1.35;
+  margin:clamp(8px,1.5vh,14px) 0 0;
+  max-width:560px;
+}
+@media(max-width:520px){
+  .pass-role-card{padding:18px 18px 15px;}
+  .pass-role-inner .role-icon{font-size:35px;margin-bottom:5px;}
+  .pass-role-inner .role-name{font-size:29px;margin-bottom:10px;}
+  .pass-role-card .secret-row{padding:8px 0;}
+  .pass-role-card .secret-value{font-size:16px;line-height:1.32;}
+}
+/* Only the new scene uses compact, content-aware spacing. */
+#passRole.gta-role .pass-role-card{padding:15px 19px 12px;overflow:auto;}
+#passRole.gta-role .pass-role-inner{flex:1 0 auto;min-height:auto;}
+#passRole.gta-role .role-icon{font-size:30px;margin-bottom:4px;}
+#passRole.gta-role .role-name{font-size:clamp(20px,4vw,27px);margin-bottom:7px;}
+#passRole.gta-role #roleDetails{flex:1 0 auto;min-height:auto;}
+#passRole.gta-role .secret-row{flex:1 0 auto;padding:5px 0;}
+#passRole.gta-role .secret-value{font-size:clamp(13px,3.55vw,16px);line-height:1.24;}
+#passRole.gta-role .label{font-size:10px;margin-bottom:3px;}
+#passRole.gta-role #passWarning{margin-top:5px;font-size:10px;}
+</style>
+<style>
+/* Telegram Mini App: preserve the v30 layout; account for the WebView and safe areas. */
+html.telegram-mini-app {
+  --scena-tg-height: 100vh;
+  --scena-tg-top: 0px;
+  --scena-tg-bottom: 0px;
+  --scena-tg-left: 0px;
+  --scena-tg-right: 0px;
+}
+html.telegram-mini-app .app {
+  min-height: var(--scena-tg-height);
+  padding-top: calc(20px + var(--scena-tg-top));
+  padding-bottom: calc(92px + var(--scena-tg-bottom));
+  padding-left: calc(16px + var(--scena-tg-left));
+  padding-right: calc(16px + var(--scena-tg-right));
+}
+html.telegram-mini-app .screen {
+  min-height: max(0px, calc(var(--scena-tg-height) - 112px - var(--scena-tg-top) - var(--scena-tg-bottom)));
+}
+html.telegram-mini-app .screen:not(.active) {
+  top: calc(20px + var(--scena-tg-top));
+  bottom: calc(92px + var(--scena-tg-bottom));
+  left: calc(16px + var(--scena-tg-left));
+  right: calc(16px + var(--scena-tg-right));
+}
+html.telegram-mini-app .bottom-nav {
+  bottom: calc(12px + var(--scena-tg-bottom));
+  width: min(560px,calc(100% - 26px - var(--scena-tg-left) - var(--scena-tg-right)));
+}
+html.telegram-mini-app .lang-switch {top:calc(12px + var(--scena-tg-top));right:calc(14px + var(--scena-tg-right));}
+html.telegram-mini-app #error {bottom:calc(14px + var(--scena-tg-bottom));}
+html.telegram-mini-app #passFlip {height:clamp(420px,calc(var(--scena-tg-height) - 145px - var(--scena-tg-top) - var(--scena-tg-bottom)),555px);}
+@media(max-width:520px){html.telegram-mini-app #passFlip {height:clamp(405px,calc(var(--scena-tg-height) - 135px - var(--scena-tg-top) - var(--scena-tg-bottom)),525px);}}
+</style>
+</head>
+<body>
+<div class="lang-switch" aria-label="Language"><button class="lang-btn active" id="langRu" onclick="setLanguage('ru')">RU</button><button class="lang-btn" id="langEn" onclick="setLanguage('en')">EN</button></div>
+<main class="app">
+
+<section id="home" class="screen active">
+<div class="top"><div class="brand">СЦЕНА</div></div>
+<div class="hero hero-premium">
+<div class="hero-kicker" id="homeMvp">ОДИН ТЕЛЕФОН · ИГРА ДЛЯ КОМПАНИИ</div>
+<div class="logo">СЦЕНА</div>
+<h1 id="homeTitle">Обычная ситуация.<br><span>Необычные люди.</span></h1>
+<p class="sub" id="homeSub">Один телефон на компанию. Получите тайные роли, отыграйте общую сцену и попробуйте выполнить свою цель, не раскрыв её.</p>
+<div class="actions">
+<button class="btn btn-main" id="homeStart" onclick="goSetup()">Начать игру</button>
+<button class="btn secondary" id="homeRules" onclick="show('rules')">Как играть</button>
+</div>
+<div class="hero-meta"><div><b>3–8</b><span id="homeMetaPlayers">игроков</span></div><div><b>1</b><span id="homeMetaPhone">телефон</span></div><div><b>∞</b><span id="homeMetaRounds">раундов</span></div></div>
+</div>
+</section>
+
+<section id="rules" class="screen">
+<div class="top"><button class="back" id="rulesBack" onclick="show('home')">← Назад</button><div class="brand" id="rulesTitle">ПРАВИЛА</div></div>
+<h2 id="rulesH2">Как играть</h2>
+<div class="card"><h3 id="rules1">1. Один телефон</h3><p id="rules1p">Телефон физически передаётся от игрока к игроку. Каждый смотрит только свою карточку и никому её не показывает.</p></div>
+<div class="card"><h3 id="rules2">2. Запомни персонажа</h3><p id="rules2p">Ты получаешь <strong>роль, цель и характер</strong>. Твоя задача — не просто выполнить цель, а <strong>отыгрывать своего персонажа</strong> во время всей сцены.</p></div>
+<div class="card" style="border-color:#4b3670;background:#14101c"><h3 id="rulesMain">🎭 Главное правило</h3><p id="rulesMainp"><strong>Ты не выполняешь задание — ты играешь персонажа, которому нужно выполнить задание.</strong></p></div>
+<div class="card"><h3 id="rules3">3. Начинается сцена</h3><p id="rules3p">Когда все получили роли, положите телефон на стол. Все начинают играть одновременно, разговаривать, действовать и реагировать на происходящее.</p></div>
+<div class="card"><h3 id="rules4">4. События меняют ситуацию</h3><p id="rules4p">По ходу игры появляются неожиданные события. Не останавливайте сцену — продолжайте отыгрыш и вписывайте событие в происходящее.</p></div>
+<div class="card"><h3 id="rules5">5. Голосование</h3><p id="rules5p">После окончания времени каждый выбирает игрока, который лучше всего отыграл свою роль.</p></div>
+<div class="footer"><button class="btn" id="rulesPlay" onclick="goSetup()">Понятно, играть</button></div>
+</section>
+
+<section id="more" class="screen">
+<div class="top"><button class="back" id="moreBack" onclick="show('home')">← Назад</button><div class="brand" id="moreTitle">СЦЕНА+</div></div>
+<h2 id="moreH2">Больше игр</h2><p id="moreSub">Здесь потом появятся реклама, магазин сцен и СЦЕНА+.</p>
+<div class="monet-card"><div class="credits"><div><strong id="moreAvailable">Доступные игры</strong><div class="mini" id="moreMini">5 стартовых + игры за просмотр рекламы</div></div><div class="credits-num" id="gameCredits">5</div></div><button class="btn reward-btn" id="moreReward" onclick="openReward()">📺 Посмотреть рекламу → +5 игр</button></div>
+<div class="monet-card"><h3 style="margin-top:0" id="morePro">⭐ СЦЕНА+</h3><p class="mini" id="moreProsub">В будущем: все сцены, без рекламы и дополнительные режимы.</p><button class="btn secondary" id="moreDetails" onclick="alert(language==='en'?'SCENE+ is still in development':'СЦЕНА+ пока в разработке')">Подробнее</button></div>
+</section>
+
+<section id="setup" class="screen">
+<div class="top"><button class="back" id="setupBack" onclick="show('home')">← Назад</button><div class="brand" id="setupTitle">НАСТРОЙКА</div></div>
+<h2 id="setupH2">Собираем игру</h2><p id="setupSub">Минимум 3 игрока. Телефон один.</p><div id="difficultyHint" class="card" style="padding:14px 16px;border-color:#342a48;background:#100d16"></div>
+<div class="card">
+<div class="number-row"><div><h3 id="setupPlayers">Игроки</h3><p style="margin:0" id="setupPlayersSub">Сколько человек играет?</p></div>
+<div class="stepper"><button onclick="changePlayers(-1)">−</button><div id="playerCount" class="count">4</div><button onclick="changePlayers(1)">+</button></div>
+</div></div>
+<div class="card"><h3 id="setupScene">Ситуация <span class="muted" style="font-size:12px;font-weight:700" id="setupVariants">10 вариантов</span></h3><button class="random-scene-btn" id="randomSceneBtn" onclick="randomScene()">🎲 <span id="randomSceneText">Случайная сцена</span></button><div id="sceneChoices" class="choice-grid"></div></div>
+<div class="card"><h3 id="setupDifficulty">Сложность</h3><div id="difficultyChoices" class="choice-grid"></div></div>
+<div class="card"><h3 id="setupDuration">Длительность</h3><div id="durationChoices" class="choice-grid"></div></div>
+<div class="setup-summary" id="setupSummary">4 игрока · Магазин · Нормально · 3 минуты</div>
+<div class="footer"><button class="btn" id="setupDeal" onclick="startNames()">Раздать секретные роли</button></div>
+</section>
+
+<section id="names" class="screen">
+<div class="top"><button class="back" id="namesBack" onclick="show('setup')">← Назад</button><div class="brand" id="namesTitle">ИМЕНА</div></div>
+<h2 id="namesH2">Кто играет?</h2><p id="namesSub">Введите имена всех игроков. Потом мы случайно перемешаем их порядок.</p>
+<div class="card"><div id="nameList" class="name-list"></div><div class="names-note" id="namesNote">Каждое имя должно быть уникальным.</div></div>
+<div class="footer"><button class="btn" id="namesContinue" onclick="confirmNames()">Продолжить →</button></div>
+</section>
+
+<section id="pass" class="screen">
+<div class="top"><div class="brand">СЦЕНА</div><div id="passProgress" class="muted"></div></div>
+
+<!-- Чёрный экран: роль скрыта -->
+<div id="passStage" class="pass-stage-compact">
+<div class="pass-mask">🎭</div>
+<div id="passFlip">
+<div id="passCover">
+<h2 id="coverTitle">Игрок 1</h2>
+<div class="pass-secret-title" id="passSecret">СЕКРЕТНО</div>
+<p class="pass-secret-text" id="coverText">Телефон уже у тебя.<br><strong style="color:#f5f5f5">Убедись, что никто не смотрит.</strong></p>
+<button class="pass-show" id="passShow" onclick="revealRole()">Показать мою роль</button>
+</div>
+
+<div id="passRole">
+<div class="pass-role-card">
+<h2 id="roleTitle">Игрок 1</h2>
+<div class="pass-role-inner">
+<div id="roleIcon" class="role-icon">🎭</div>
+<div id="roleName" class="role-name">Роль</div>
+<div id="roleDetails"></div>
+</div>
+<p id="passWarning" class="warning">Запомни карточку. Нажми кнопку — экран снова станет чёрным, и можно будет передать телефон дальше.</p>
+</div>
+<button class="btn" id="passHide" onclick="hideRoleAndPass()">Запомнил → скрыть и передать</button>
+</div>
+</div>
+</section>
+
+<section id="game" class="screen">
+<div class="top"><button class="back" id="gameBack" onclick="quitGame()">← Выйти</button><div class="brand">СЦЕНА</div></div>
+<div class="game-head"><div><div class="muted" id="gameSituation">Ситуация</div><h2 id="gameScene" style="margin:4px 0 0">Сцена</h2></div><div><div id="timer" class="timer">03:00</div><div id="timerBar" style="height:3px;width:100%;background:#272733;border-radius:9px;margin-top:7px;overflow:hidden"><div id="timerFill" style="height:100%;width:100%;background:#7c3cff;border-radius:9px;transition:width .9s linear"></div></div></div></div>
+<div class="scene-box"><div class="muted" id="gameRule">Правило</div><h3 id="gamePrompt" style="margin:7px 0 0">Отыгрывайте ситуацию.</h3></div>
+<div id="eventBox" class="event"><div class="event-title" id="gameEvent">Случайное событие</div><div id="eventText" class="event-empty">Пока ничего не произошло.</div></div>
+<div class="actions">
+<button class="btn" id="gameTrigger" onclick="triggerEvent()">Случайное событие</button>
+<button class="btn secondary" id="gameFinish" onclick="finishGame()">Закончить сцену</button>
+</div>
+</section>
+
+<section id="voting" class="screen">
+<div class="top"><div class="brand" id="voteTitle">ГОЛОСОВАНИЕ</div><div class="muted" id="voteOne">Игрок 1 / 4</div></div>
+<h2 id="voteH2">Оцени игрока</h2><p id="voteSub">Обсудите и выберите ответ по каждому пункту.</p>
+<div id="voteList" class="vote-list"></div>
+<div class="footer"><button id="voteConfirm" class="btn" disabled onclick="confirmPlayerRating()">Подтвердить оценки</button></div>
+</section>
+
+<section id="results" class="screen">
+<div class="top"><div class="brand" id="resultsTitle">РЕЗУЛЬТАТЫ</div><div class="muted" id="resultsDone">Раунд завершён</div></div>
+<div style="text-align:center;margin:15px 0 25px"><div style="font-size:54px">🏆</div><h2 id="resultsH2" style="margin-top:9px">Раунд завершён</h2><p id="resultsSub">Лучший игрок получает голос.</p></div>
+<div id="resultList" class="card"></div>
+<div class="actions"><button class="btn" id="resultsNew" onclick="goSetup()">Новый раунд</button><button class="btn secondary" id="resultsHome" onclick="show('home')">В главное меню</button></div>
+</section>
+
+</main>
+<nav class="bottom-nav" aria-label="Навигация">
+<button class="nav-btn active" data-nav="home" onclick="show('home')"><span class="nav-icon">🎭</span>Играть</button>
+<button class="nav-btn" data-nav="rules" onclick="show('rules')"><span class="nav-icon">📖</span>Правила</button>
+<button class="nav-btn" data-nav="more" onclick="show('more')"><span class="nav-icon">⭐</span>СЦЕНА+</button>
+</nav>
+<div id="rewardModal"><div class="reward-box"><div class="muted" id="rewardAd">РЕКЛАМА</div><h2 id="rewardH2">Получить +5 игр</h2><p class="mini" id="rewardP">В настоящем приложении здесь будет рекламный ролик. В прототипе награда выдаётся сразу.</p><div class="reward-ad" id="rewardVideo">РЕКЛАМНЫЙ РОЛИК</div><button class="btn" id="rewardGet" onclick="claimReward()">Получить +5 игр</button><button class="btn secondary" id="rewardCancel" style="margin-top:9px" onclick="closeReward()">Отмена</button></div></div>
+<div id="error"></div>
+
+<script>
+(function(){
+"use strict";
+
+const scenes=[
+{id:"store",title:"Магазин",icon:"🛒",prompt:"Обычный магазин. У каждого своя скрытая причина оказаться здесь.",
+roles:[
+["🧑‍💼","Покупатель","Добейся возврата товара.","Заставь продавца самому предложить решение.","Говори уверенно и не признавайся, что нервничаешь.","Нельзя напрямую попросить вернуть деньги."],
+["🧑‍💼","Продавец","Не соглашайся на возврат сразу.","Выясни, чего на самом деле хочет покупатель.","Будь вежливым, но максимально формальным.","Нельзя просто сказать «нет» и закончить разговор."],
+["🛡️","Охранник","Следи, чтобы в магазине всё было под контролем.","Найди противоречие в истории любого игрока.","Относись ко всему подозрительно.","Нельзя обвинять человека без объяснения причины."],
+["📦","Кладовщик","Не дай нарушить порядок выдачи товаров.","Заставь кого-нибудь объяснить свои действия.","Постоянно ссылайся на внутренние правила.","Нельзя покидать свою «зону»."],
+["📱","Блогер","Уйди из магазина с интересной историей.","Вовлеки минимум двух игроков в свою историю.","Делай вид, что всё происходит обычно.","Нельзя прямо говорить, что ты снимаешь материал."],
+["🧑‍🔧","Мастер","Убедить всех, что проблему можно решить твоим способом.","Получи поддержку другого игрока.","Говори как эксперт.","Нельзя соглашаться с первым предложением."]
+]},
+{id:"airport",title:"Аэропорт",icon:"✈️",prompt:"Рейс скоро закрывается, а у каждого участника своя проблема.",
+roles:[
+["🧳","Пассажир","Успей добиться решения своей проблемы до вылета.","Найди союзника.","Ты очень торопишься.","Нельзя просто уйти от разговора."],
+["👩‍✈️","Сотрудник аэропорта","Следи за правилами и не допускай хаоса.","Поймай кого-нибудь на противоречии.","Говори спокойно и официально.","Нельзя делать исключения без убедительной причины."],
+["🗺️","Турист","Понять, куда тебе вообще нужно идти.","Узнай важную информацию у двух игроков.","Делай вид, что всё под контролем.","Нельзя признаться, что ты полностью потерялся."],
+["🎫","Уверенный пассажир","Добейся особого отношения.","Убеди кого-то заступиться за тебя.","Веди себя так, будто тебя здесь все знают.","Нельзя прямо объяснять, почему тебе должны помочь."],
+["📢","Представитель авиакомпании","Успокой ситуацию и добиться общего решения.","Заставь двух людей договориться.","Ты уверен, что знаешь решение.","Нельзя решать проблему только в пользу одного человека."],
+["🧑‍✈️","Член экипажа","Собери нужную информацию перед посадкой.","Выведай у кого-нибудь важную деталь.","Будь максимально собранным.","Нельзя первым раскрывать, что именно тебе нужно."]
+]},
+{id:"interview",title:"Собеседование",icon:"💼",prompt:"Компания ищет нового сотрудника, но у участников совсем разные интересы.",
+roles:[
+["👔","Кандидат","Убедить работодателя, что ты лучший выбор.","Скрыть один очевидный недостаток.","Отвечай уверенно даже на неудобные вопросы.","Нельзя напрямую говорить, что ты лучше остальных."],
+["🧑‍💼","Рекрутер","Выбери кандидата, который подходит компании.","Раскрой хотя бы одну слабость кандидата.","Не показывай сразу, кто тебе нравится.","Нельзя задать два одинаковых вопроса."],
+["📋","Руководитель","Понять, кто реально сможет работать в команде.","Заставь кандидатов взаимодействовать.","Перебивай только по делу.","Нельзя принимать решение в одиночку."],
+["💻","Сотрудник компании","Понять, станет ли новый человек проблемой.","Проверь реакцию кандидата на давление.","Ты немного недоволен текущей работой.","Нельзя прямо говорить, что ты хочешь сменить работу."],
+["🎓","Сильный кандидат","Сделать так, чтобы тебя запомнили.","Помоги другому кандидату один раз.","Не хвастайся напрямую.","Нельзя дважды подряд говорить о своих достижениях."]
+]},
+{id:"restaurant",title:"Ресторан",icon:"🍽️",prompt:"За одним столом оказались люди, которым нужно решить одну общую проблему.",
+roles:[
+["🍝","Гость","Добейся изменения своего заказа.","Убедить другого гостя поддержать тебя.","Ты абсолютно уверен, что прав.","Нельзя повышать голос."],
+["🧑‍🍳","Шеф","Не допусти, чтобы ресторан выглядел виноватым.","Заставь гостей договориться.","Ты очень гордишься своей кухней.","Нельзя сразу признавать ошибку."],
+["🧾","Администратор","Сохранить спокойствие и решить спор.","Понять, кто первым начал конфликт.","Говори максимально вежливо.","Нельзя обещать скидку."],
+["⭐","Постоянный гость","Добиться особого отношения.","Заставь администратора сделать исключение.","Веди себя так, будто тебя здесь хорошо знают.","Нельзя прямо требовать привилегий."],
+["📸","Обозреватель","Понять, стоит ли ресторан хорошего отзыва.","Выведай у двух людей их мнение.","Делай вид, что ты обычный гость.","Нельзя говорить, что ты оцениваешь ресторан."]
+]},
+{id:"hotel",title:"Отель",icon:"🏨",prompt:"Заселение пошло не по плану, а свободных решений становится всё меньше.",
+roles:[
+["🧳","Гость","Получить подходящий номер.","Заставь сотрудника предложить тебе вариант первым.","Будь вежливым, но настойчивым.","Нельзя прямо требовать другой номер."],
+["🛎️","Администратор","Расселить всех без конфликта.","Пойми, кто из гостей скрывает настоящую проблему.","Сохраняй профессиональный тон.","Нельзя обещать то, чего нет."],
+["🧑‍🤝‍🧑","Путешественник","Убедить кого-то поменяться с тобой.","Сделай так, чтобы инициатива исходила не от тебя.","Ты немного подозрителен.","Нельзя говорить настоящую причину."],
+["💼","Командировочный","Получить условия, которые тебе нужны для работы.","Найди союзника среди гостей.","Ты постоянно думаешь о времени.","Нельзя показывать раздражение."],
+["🧹","Сотрудник отеля","Убедить всех, что проблему можно решить прямо сейчас.","Заставь двух людей согласиться с одним планом.","Ты слишком уверен в своих способностях.","Нельзя обвинять коллег."]
+]},
+{id:"school",title:"Школа",icon:"🏫",prompt:"После неожиданной ситуации несколько людей пытаются понять, что произошло.",
+roles:[
+["📚","Ученик","Избежать неприятного решения.","Заставь другого ученика подтвердить твою версию.","Говори уверенно.","Нельзя первым обвинять другого."],
+["👩‍🏫","Учитель","Понять, что произошло, и принять решение.","Найди несостыковку в рассказе.","Будь строгим, но справедливым.","Нельзя сразу объявлять наказание."],
+["🧑‍🎓","Староста","Помочь группе прийти к общему решению.","Убедить учителя выслушать всех.","Ты очень организованный.","Нельзя принимать решение за всех."],
+["📝","Свидетель","Рассказать только то, что видел.","Сделай так, чтобы кто-нибудь сам задал тебе нужный вопрос.","Ты не уверен во всех деталях.","Нельзя выдумывать новые факты."],
+["🎒","Новенький","Понять правила и не оказаться крайним.","Найди человека, который станет на твою сторону.","Ты стараешься казаться спокойным.","Нельзя говорить, что тебе страшно ошибиться."]
+]},
+{id:"office",title:"Офис",icon:"🏢",prompt:"Перед важным дедлайном команда обнаруживает проблему, и никто не хочет брать вину на себя.",
+roles:[
+["💻","Менеджер","Добиться решения проблемы до дедлайна.","Заставь другого человека добровольно взять одну задачу.","Ты уверен, что контролируешь ситуацию.","Нельзя напрямую обвинять коллегу."],
+["📊","Аналитик","Понять, где появилась ошибка.","Добейся от двух людей разных версий происходящего.","Говори только фактами.","Нельзя сразу показывать все свои данные."],
+["🧑‍💼","Начальник","Понять, кто и как исправит проблему.","Заставь команду договориться о плане.","Ты не любишь оправдания.","Нельзя самому выполнять чужую задачу."],
+["🗂️","Сотрудник","Избежать лишней работы, но выглядеть полезным.","Перенаправь одну задачу другому человеку.","Ты очень занят.","Нельзя прямо отказываться помогать."],
+["📞","Клиент","Добиться понятного ответа от команды.","Заставь сотрудников назвать конкретный срок.","Ты начинаешь терять терпение.","Нельзя угрожать уйти."]
+]},
+{id:"train",title:"Поезд",icon:"🚆",prompt:"Поезд стоит дольше обычного, и пассажиры пытаются разобраться, что делать дальше.",
+roles:[
+["🎫","Пассажир","Понять, когда и как продолжится поездка.","Добейся от сотрудника конкретной информации.","Ты очень торопишься.","Нельзя просто выйти из ситуации."],
+["🚉","Проводник","Сохранить порядок в вагоне.","Убедить людей следовать одному плану.","Ты спокоен в любой ситуации.","Нельзя обещать точное время без информации."],
+["🧳","Опоздавший","Вернуть контроль над своей поездкой.","Найди человека, который тебе поможет.","Ты пытаешься скрыть, почему опоздал.","Нельзя первым рассказывать всю историю."],
+["📱","Созвонщик","Провести важный разговор несмотря на ситуацию.","Заставь другого игрока создать тебе подходящие условия.","Ты делаешь вид, что всё нормально.","Нельзя повышать голос."],
+["🗺️","Турист","Понять, где ты находишься и куда дальше.","Получить две разные версии маршрута.","Ты уверен, что знаешь дорогу.","Нельзя признаться, что заблудился."]
+]},
+{id:"wedding",title:"Праздник",icon:"🎉",prompt:"Большой праздник идёт не по плану, а гости пытаются сохранить хорошее настроение.",
+roles:[
+["🎤","Ведущий","Не допустить, чтобы праздник развалился.","Заставь двух гостей участвовать в одном решении.","Ты всегда говоришь уверенно.","Нельзя объявлять проблему напрямую."],
+["🎁","Гость","Добиться того, чтобы тебе уделили внимание.","Убедить другого гостя помочь тебе.","Ты очень общительный.","Нельзя прямо просить внимания."],
+["📸","Фотограф","Получить идеальный момент для фотографии.","Собери вокруг себя минимум двух людей.","Ты постоянно ищешь удачный кадр.","Нельзя объяснять, зачем именно тебе нужен человек."],
+["🍰","Организатор","Решить неожиданную проблему с программой.","Заставь ведущего изменить план.","Ты немного нервничаешь.","Нельзя показывать панику."],
+["🥳","Друг виновника праздника","Поддержать главного человека вечера.","Не дай одному конфликту испортить настроение.","Ты слишком оптимистичен.","Нельзя соглашаться с негативным сценарием."]
+]},
+{"id":"gta6","title":"День выхода GTA VI","icon":"🎮","prompt":"День выхода GTA VI. Друзья собрались у хозяина: один телевизор, одна PS5 и одна игра. Владелец приставки скоро уходит, а у него дома нельзя собираться. Договоритесь об очереди, останется ли PS5 и будете ли вы проходить сюжет только вместе.","roles":[["🏠","Хозяин квартиры","Уговори владельца PS5 оставить приставку после ухода, чтобы друзья могли поиграть.","Добейся обещания, что он не будет проходить сюжет дома без вас.","Гостеприимный, самоуверенный, властный. Ты предоставил квартиру и телевизор.","В каждом серьёзном споре напоминай, что встреча состоялась благодаря тебе."],["🎮","Владелец PlayStation","Успей поиграть до ухода. Если оставишь PS5, получи обещание друзей не проходить сюжет без тебя.","Уговори хотя бы двух друзей отложить дальнейшее прохождение до следующей встречи.","Нетерпеливый, собственнический, подозрительный. Дома родители не разрешают собираться компанией.","Не соглашайся оставить приставку без устраивающих тебя гарантий."],["⭐","Фанат GTA","Убеди компанию дать тебе первым начать прохождение.","Добейся, чтобы два человека признали тебя главным экспертом по GTA.","Эмоциональный, восторженный, упёртый. Ты ждал игру годами.","Сравнивай происходящее с предыдущими частями GTA, когда это уместно."],["🍕","Друг, которому всё равно","Уговори друзей хотя бы на время отложить игру и заняться чем-нибудь другим.","Добейся, чтобы один из друзей добровольно отказался от своей очереди.","Расслабленный, саркастичный, невозмутимый. Ты пришёл ради компании и еды.","Ни разу не проявляй восторга по поводу выхода GTA."],["🧹","Мама хозяина","Добейся, чтобы компания навела порядок и договорилась о времени окончания встречи.","Уговори минимум двух гостей добровольно предложить помощь по дому.","Строгая, заботливая, требовательная. В гостиной беспорядок.","Не принимай выход новой игры в качестве оправдания."],["⚽","Папа хозяина","Добейся, чтобы компания уступила тебе телевизор ради футбольного матча.","Убеди хотя бы двух друзей посмотреть матч вместе с тобой.","Упрямый, категоричный, спокойный до первого возражения.","Не признавай выход игры более важным событием, чем матч."],["📱","Младшая сестра","Уговори минимум двух присутствующих сняться в твоём вымышленном ролике.","Добейся, чтобы кто-нибудь добровольно станцевал перед остальными.","Хитрая, настойчивая, капризная. Тебе нужны участники для ролика.","Если тебе отказывают, предлагай другое условие."],["🚪","Сосед","Добейся от компании обещания соблюдать тишину.","Убеди хотя бы двух присутствующих, что встречу стоит продолжить в другой квартире.","Ворчливый, подозрительный, раздражительный. Завтра тебе рано вставать.","Воспринимай громкие эмоциональные реакции как повод для новой жалобы."]]}
+];
+
+const difficulties=[
+{id:"easy",title:"Легко",text:"Роль + цель + характер"},
+{id:"normal",title:"Нормально",text:"Добавляется секретная цель"},
+{id:"hard",title:"Жёстко",text:"Секретная цель + ограничение"}
+];
+
+const durations=[
+{id:120,title:"2 минуты",text:"Быстрый раунд"},
+{id:180,title:"3 минуты",text:"Оптимально"},
+{id:300,title:"5 минут",text:"Больше импровизации"}
+];
+
+const events={
+store:["Внезапно приходит новый покупатель с очень странной просьбой.","Кассир сообщает, что система временно не работает.","Один из товаров внезапно становится главным предметом спора.","В магазине объявляют проверку."],
+airport:["Объявляют изменение выхода на посадку.","Сотрудник просит всех освободить проход.","Рейс откладывается ещё на несколько минут.","Кто-то утверждает, что владеет важной информацией о вылете."],
+interview:["Встреча внезапно сокращается до одной минуты.","Руководитель просит кандидатов договориться между собой.","Появляется новая вакансия, о которой никто не знал.","Рекрутер объявляет: следующий вопрос будет решающим."],
+restaurant:["Кухня сообщает, что одно блюдо временно недоступно.","За соседним столом начинается спор.","Администратор просит решить ситуацию без конфликтов.","Официант приносит неожиданную информацию."],
+hotel:["Один номер внезапно становится недоступен.","Администратор просит гостей быстро договориться.","Появляется новая информация о бронировании.","На ресепшене становится слишком много людей."],
+school:["Учитель говорит, что решение нужно принять прямо сейчас.","Появляется новый свидетель ситуации.","Звонок прозвенел раньше времени.","Кто-то утверждает, что знает всю правду."],
+office:["До дедлайна осталось всего 30 секунд.","Клиент просит конкретный ответ прямо сейчас.","Руководитель меняет приоритет задачи.","Оказывается, что часть данных была понята неправильно."],
+train:["Объявляют новую остановку или изменение маршрута.","Проводник просит освободить проход.","Пассажир утверждает, что знает причину остановки.","Времени на решение становится совсем мало."],
+wedding:["Ведущий объявляет незапланированную паузу.","Нужно срочно решить, кто участвует в следующем моменте.","Появляется неожиданный гость.","Организатор сообщает об изменении программы."],
+gta6:["Обновление зависло на 99%. Никто не знает, сколько ещё ждать.","Геймпад почти разрядился. Зарядный кабель остался дома у владельца PS5.","Владельцу PS5 звонят из дома: ему нужно уходить через пять минут.","Вместо заказанных пицц привезли только одну. Решите, кому она достанется.","Футбольный матч, который ждал папа хозяина, уже начался.","Поступила ещё одна жалоба на шум. Сосед требует решения.","Интернет пропал, а загрузка ещё не завершена.","До конца встречи осталось пять минут. Срочно договоритесь об очереди.","Владелец PS5 вспоминает, что друзья однажды уже прошли другую игру без него.","Хозяин квартиры узнаёт, что завтра тоже сможет принять компанию.","Владельцу PS5 нужно прямо сейчас решить: оставить приставку или забрать её.","Кто-то предлагает отдельное сохранение, чтобы не затрагивать совместное прохождение. Обсудите компромисс."]
+};
+
+const eventsEN={
+store:["A new customer suddenly arrives with a very strange request.","The cashier says the system is temporarily down.","One product suddenly becomes the main subject of an argument.","An inspection is announced in the store."],
+airport:["The boarding gate is suddenly changed.","A staff member asks everyone to clear the passage.","The flight is delayed for a few more minutes.","Someone claims to have important information about the departure."],
+interview:["The meeting is suddenly cut down to one minute.","The manager asks the candidates to reach an agreement.","A new position appears that nobody knew about.","The recruiter announces: the next question will decide everything."],
+restaurant:["The kitchen says one dish is temporarily unavailable.","An argument starts at the next table.","The manager asks everyone to solve the situation without conflict.","The waiter brings unexpected information."],
+hotel:["One room suddenly becomes unavailable.","The receptionist asks the guests to reach an agreement quickly.","New information about the booking appears.","The reception area suddenly gets crowded."],
+school:["The teacher says a decision has to be made right now.","A new witness appears.","The bell rings earlier than expected.","Someone claims to know the whole truth."],
+office:["There are only 30 seconds left before the deadline.","The client demands a clear answer right now.","The manager changes the task priority.","It turns out some of the data was misunderstood."],
+train:["A new stop or route change is announced.","The conductor asks everyone to clear the passage.","A passenger claims to know why the train stopped.","There is almost no time left to make a decision."],
+wedding:["The host announces an unscheduled pause.","You urgently need to decide who takes part in the next moment.","An unexpected guest appears.","The organizer announces a change to the program."],
+gta6:["The update is stuck at 99%. Nobody knows how long it will take.","The controller is almost out of power. The charging cable is at the PS5 owner’s home.","The PS5 owner gets a call from home: they must leave in five minutes.","Only one pizza arrives instead of the full order. Decide who gets it.","The football match the host’s father was waiting for has started.","Another noise complaint comes in. The neighbor demands a solution.","The internet goes down before the download finishes.","Only five minutes remain in the gathering. Agree on turns urgently.","The PS5 owner remembers that the friends once finished another game without them.","The host finds out they can have everyone over again tomorrow.","The PS5 owner must decide right now whether to leave the console or take it home.","Someone suggests a separate save to preserve the shared playthrough. Discuss the compromise."]
+};
+
+const gtaEventRequires=[null,null,null,null,5,7,null,null,null,null,null,null];
+const gtaRoleOrder=[0,1,2,4,3,5,7,6];
+
+const scenesEN={
+store:{title:"Store",prompt:"An ordinary store. Everyone has a hidden reason for being here.",roles:[
+["🧑‍💼","Customer","Get a refund for an item.","Make the salesperson suggest a solution on their own.","Speak confidently and never admit that you are nervous.","You cannot directly ask for a refund."],
+["🛒","Salesperson","Solve the customer's problem.","Make someone else take responsibility for the situation.","Stay polite even when pressured.","You cannot say the customer is wrong."],
+["📦","Warehouse Worker","Find out where the missing item went.","Get someone to admit they handled the item.","You are always in a hurry.","You cannot accuse anyone directly."],
+["🧾","Cashier","Keep the line moving and avoid a conflict.","Make two people agree on one solution.","You are extremely practical.","You cannot leave your place."],
+["👀","Regular Customer","Figure out what is really going on.","Convince someone to tell you an important detail.","Act as if you have seen everything before.","You cannot reveal why you are interested."]]},
+airport:{title:"Airport",prompt:"A flight is about to depart, but everyone has a different problem to solve.",roles:[
+["🧳","Passenger","Make sure you can board the flight.","Get another player to help you first.","You are worried about being late.","You cannot ask anyone directly to help you."],
+["🛂","Security Officer","Keep the area calm and organized.","Find out who is hiding important information.","Be strict but professional.","You cannot raise your voice."],
+["🎫","Traveler","Find your way to the correct gate.","Get two different people to confirm the route.","You are convinced you know the airport better than everyone.","You cannot admit that you are lost."],
+["📢","Airport Employee","Help everyone understand what is happening.","Make two people agree on a plan.","You are calm under pressure.","You cannot make up information."],
+["🧑‍✈️","Crew Member","Collect the information you need before boarding.","Get an important detail from someone.","Stay completely focused.","You cannot reveal what information you need first."]]},
+interview:{title:"Job Interview",prompt:"A company is hiring, but everyone involved has different interests.",roles:[
+["👔","Candidate","Convince the employer that you are the best choice.","Hide one obvious weakness.","Answer confidently even when the question is uncomfortable.","You cannot directly say you are better than the others."],
+["🧑‍💼","Recruiter","Choose the candidate who fits the company.","Expose at least one candidate's weakness.","Do not show who you prefer right away.","You cannot ask the same question twice."],
+["📋","Manager","Understand who can really work in a team.","Make the candidates interact with each other.","Interrupt only when necessary.","You cannot make the decision alone."],
+["💻","Company Employee","Find out whether the new person will become a problem.","Test a candidate's reaction to pressure.","You are slightly unhappy with your current job.","You cannot say directly that you want to change jobs."],
+["🎓","Strong Candidate","Make sure people remember you.","Help another candidate once.","Do not brag directly.","You cannot talk about your achievements twice in a row."]]},
+restaurant:{title:"Restaurant",prompt:"People at one table need to solve one shared problem.",roles:[
+["🍝","Guest","Get your order changed.","Convince another guest to support you.","You are absolutely sure you are right.","You cannot raise your voice."],
+["🧑‍🍳","Chef","Do not let the restaurant look responsible.","Make the guests reach an agreement.","You are very proud of your cooking.","You cannot admit a mistake immediately."],
+["🧾","Manager","Stay calm and solve the dispute.","Figure out who started the conflict.","Be extremely polite.","You cannot promise a discount."],
+["⭐","Regular Guest","Get special treatment.","Make the manager make an exception.","Act as if everyone here knows you well.","You cannot directly demand special treatment."],
+["📸","Reviewer","Decide whether the restaurant deserves a good review.","Find out what two people think.","Pretend you are an ordinary guest.","You cannot say that you are reviewing the restaurant."]]},
+hotel:{title:"Hotel",prompt:"Check-in goes wrong, and there are fewer and fewer easy solutions.",roles:[
+["🧳","Guest","Get the room that works for you.","Make the employee suggest an option first.","Be polite but persistent.","You cannot directly demand another room."],
+["🛎️","Receptionist","Settle everyone without a conflict.","Figure out which guest is hiding the real problem.","Keep a professional tone.","You cannot promise something that does not exist."],
+["🧑‍🤝‍🧑","Traveler","Convince someone to switch with you.","Make the other person initiate the idea.","You are slightly suspicious.","You cannot say the real reason."],
+["💼","Business Traveler","Get the conditions you need for work.","Find an ally among the guests.","You are constantly thinking about time.","You cannot show irritation."],
+["🧹","Hotel Employee","Convince everyone the problem can be solved right now.","Make two people agree to one plan.","You are overly confident in your abilities.","You cannot blame your colleagues."]]},
+school:{title:"School",prompt:"After an unexpected situation, several people try to understand what happened.",roles:[
+["📚","Student","Avoid an unpleasant decision.","Get another student to confirm your version.","Speak confidently.","You cannot accuse someone first."],
+["👩‍🏫","Teacher","Understand what happened and make a decision.","Find a contradiction in someone's story.","Be strict but fair.","You cannot announce a punishment immediately."],
+["🧑‍🎓","Class Representative","Help the group reach a shared decision.","Convince the teacher to hear everyone out.","You are very organized.","You cannot make the decision for everyone."],
+["📝","Witness","Tell only what you actually saw.","Make someone ask you the question you need.","You are unsure about some details.","You cannot invent new facts."],
+["🎒","New Student","Understand the rules and avoid becoming the scapegoat.","Find someone who will take your side.","You try to look calm.","You cannot say that you are afraid of making a mistake."]]},
+office:{title:"Office",prompt:"A team finds a problem just before an important deadline, and nobody wants the blame.",roles:[
+["💻","Manager","Solve the problem before the deadline.","Make another person voluntarily take one task.","You are sure you control the situation.","You cannot directly blame a colleague."],
+["📊","Analyst","Find where the mistake appeared.","Get two people to give you different versions of events.","Speak only in facts.","You cannot show all your data immediately."],
+["🧑‍💼","Boss","Understand who will fix the problem and how.","Make the team agree on a plan.","You hate excuses.","You cannot do someone else's task yourself."],
+["🗂️","Employee","Avoid extra work while still looking useful.","Redirect one task to another person.","You are extremely busy.","You cannot directly refuse to help."],
+["📞","Client","Get a clear answer from the team.","Make the employees give a specific deadline.","You are starting to lose patience.","You cannot threaten to leave."]]},
+train:{title:"Train",prompt:"The train is stopped longer than usual, and passengers try to figure out what happens next.",roles:[
+["🎫","Passenger","Find out when and how the trip will continue.","Get specific information from an employee.","You are in a huge hurry.","You cannot simply walk away from the situation."],
+["🚉","Conductor","Keep order in the carriage.","Convince everyone to follow one plan.","You stay calm in any situation.","You cannot promise an exact time without information."],
+["🧳","Late Traveler","Regain control of your trip.","Find someone who can help you.","You are hiding why you were late.","You cannot tell the whole story first."],
+["📱","Caller","Have an important conversation despite the situation.","Make another player create the conditions you need.","Pretend everything is fine.","You cannot raise your voice."],
+["🗺️","Tourist","Figure out where you are and where to go next.","Get two different versions of the route.","You are sure you know the way.","You cannot admit that you are lost."]]},
+wedding:{title:"Party",prompt:"A big celebration is not going according to plan, and guests try to keep the mood positive.",roles:[
+["🎤","Host","Do not let the party fall apart.","Make two guests take part in one decision.","You always speak with confidence.","You cannot announce the problem directly."],
+["🎁","Guest","Make sure people pay attention to you.","Convince another guest to help you.","You are very outgoing.","You cannot directly ask for attention."],
+["📸","Photographer","Get the perfect moment for a photo.","Gather at least two people around you.","You are always looking for a great shot.","You cannot explain why you need someone."],
+["🍰","Organizer","Solve an unexpected problem with the program.","Make the host change the plan.","You are a little nervous.","You cannot show panic."],
+["🥳","Best Friend","Support the main person of the evening.","Do not let one conflict ruin the mood.","You are too optimistic.","You cannot agree with a negative scenario."]]},
+gta6:{"title":"GTA VI Release Day","prompt":"GTA VI release day. Friends gather at the host’s apartment: one TV, one PS5 and one game. The console owner has to leave soon and cannot host friends at home. Agree on turns, whether the PS5 stays, and whether to progress through the story only together.","roles":[["🏠","Host","Convince the PS5 owner to leave the console after going home so your friends can play.","Get the owner to promise not to progress through the story alone at home.","Welcoming, confident and bossy. You provided the apartment and TV.","In every serious argument, remind everyone that this gathering happened thanks to you."],["🎮","PlayStation Owner","Get a turn before leaving. If you leave the PS5, get a promise that nobody progresses through the story without you.","Convince at least two friends to postpone further story progress until the next gathering.","Impatient, possessive and suspicious. Your parents do not allow groups of friends at your home.","Do not agree to leave the console without guarantees you accept."],["⭐","GTA Fan","Convince the group to let you start the playthrough first.","Get two people to acknowledge you as the biggest GTA expert.","Excitable, enthusiastic and stubborn. You have waited years for the game.","Compare things to earlier GTA games whenever appropriate."],["🍕","Indifferent Friend","Convince your friends to put the game aside for a while and do something else.","Get one friend to voluntarily give up their turn.","Relaxed, sarcastic and unbothered. You came for friends and food.","Never show excitement about the GTA release."],["🧹","Host’s Mother","Get everyone to tidy up and agree on when the gathering ends.","Get at least two guests to volunteer to help around the house.","Strict, caring and demanding. The living room is a mess.","Do not accept a new game release as an excuse."],["⚽","Host’s Father","Get the group to give you the TV for your football match.","Convince at least two friends to watch the match with you.","Stubborn, uncompromising and calm until challenged.","Never admit the game release is more important than the match."],["📱","Younger Sister","Convince at least two people to act in your imaginary video.","Get someone to voluntarily dance in front of everyone.","Clever, persistent and demanding. You need people for your video.","If someone refuses, offer a different deal."],["🚪","Neighbor","Get the group to promise to keep the noise down.","Convince at least two people that the gathering should move somewhere else.","Grumpy, suspicious and irritable. You have to get up early tomorrow.","Treat loud reactions as a reason to complain again."]]}
+};
+
+
+const state={players:4,scene:"store",difficulty:"normal",duration:180,pass:0,roles:[],playerNames:[],usedEvents:[],time:180,timer:null,vote:null,votePlayer:0,voteRatings:[],credits:Number(localStorage.getItem("scena_credits")||5),gamesPlayed:Number(localStorage.getItem("scena_games_played")||0)};
+
+function $(id){return document.getElementById(id)}
+
+let currentScreen="home";
+let navigating=false;
+let language=localStorage.getItem("scena_language")||"ru";
+
+const UI={
+ru:{
+"home.mvp":"ОДИН ТЕЛЕФОН · ИГРА ДЛЯ КОМПАНИИ","home.metaPlayers":"игроков","home.metaPhone":"телефон","home.metaRounds":"раундов","home.title":"Обычная ситуация.<br><span>Необычные люди.</span>","home.sub":"Один телефон на компанию. Каждый получает секретную роль, затем все вместе разыгрывают сцену и пытаются выполнить свою цель.","home.start":"Начать игру","home.rules":"Как играть",
+"rules.back":"← Назад","rules.title":"ПРАВИЛА","rules.h2":"Как играть","rules.1":"Один телефон","rules.1p":"Телефон физически передаётся от игрока к игроку. Каждый смотрит только свою карточку и никому её не показывает.","rules.2":"Запомни персонажа","rules.2p":"Ты получаешь <strong>роль, цель и характер</strong>. Твоя задача — не просто выполнить цель, а <strong>отыгрывать своего персонажа</strong> во время всей сцены.","rules.main":"🎭 Главное правило","rules.mainp":"<strong>Ты не выполняешь задание — ты играешь персонажа, которому нужно выполнить задание.</strong>","rules.3":"Начинается сцена","rules.3p":"Когда все получили роли, положите телефон на стол. Все начинают играть одновременно, разговаривать, действовать и реагировать на происходящее.","rules.4":"События меняют ситуацию","rules.4p":"По ходу игры появляются неожиданные события. Не останавливайте сцену — продолжайте отыгрыш и вписывайте событие в происходящее.","rules.5":"Голосование","rules.5p":"После окончания времени каждый выбирает игрока, который лучше всего отыграл свою роль.","rules.play":"Понятно, играть",
+"more.back":"← Назад","more.title":"СЦЕНА+","more.h2":"Больше игр","more.sub":"Здесь потом появятся реклама, магазин сцен и СЦЕНА+.","more.available":"Доступные игры","more.mini":"5 стартовых + игры за просмотр рекламы","more.reward":"📺 Посмотреть рекламу → +5 игр","more.pro":"⭐ СЦЕНА+","more.prosub":"В будущем: все сцены, без рекламы и дополнительные режимы.","more.details":"Подробнее",
+"setup.back":"← Назад","setup.title":"НАСТРОЙКА","setup.h2":"Собираем игру","setup.sub":"Минимум 3 игрока. Телефон один.","setup.players":"Игроки","setup.playersSub":"Сколько человек играет?","setup.scene":"Ситуация","setup.variants":"10 вариантов","setup.random":"Случайная сцена","setup.difficulty":"Сложность","setup.duration":"Длительность","setup.deal":"Раздать секретные роли",
+"names.back":"← Назад","names.title":"ИМЕНА","names.h2":"Кто играет?","names.sub":"Введите имена всех игроков. Потом мы случайно перемешаем их порядок.","names.note":"Каждое имя должно быть уникальным.","names.continue":"Продолжить →",
+"pass.secret":"СЕКРЕТНО","pass.show":"Показать мою роль","pass.only":"Теперь можно посмотреть только тебе.","pass.hide":"Запомнил → скрыть и передать","pass.cover":"Телефон уже у тебя.<br>Убедись, что никто не смотрит.","pass.main":"Главная цель","pass.character":"Характер","pass.secretGoal":"Секретная цель","pass.restriction":"Ограничение",
+"game.back":"← Выйти","game.situation":"Ситуация","game.rule":"Правило","game.defaultRule":"Отыгрывайте ситуацию.","game.empty":"Пока ничего не произошло.","game.event":"Случайное событие","game.trigger":"Случайное событие","game.finish":"Закончить сцену",
+"vote.title":"ГОЛОСОВАНИЕ","vote.one":"Игрок 1 / 4","vote.h2":"Оцени игрока","vote.sub":"Обсудите и выберите ответ по каждому пункту.","vote.confirm":"Подтвердить оценки","vote.yes":"Да","vote.no":"Нет","vote.mainQ":"Справился с главной целью?","vote.secretQ":"Справился с секретной целью?","vote.characterQ":"Придерживался характера?","vote.restrictionQ":"Соблюдал ограничение?",
+"results.title":"РЕЗУЛЬТАТЫ","results.done":"Раунд завершён","results.h2":"Раунд завершён","results.sub":"Лучший игрок получает голос.","results.new":"Новый раунд","results.home":"В главное меню",
+"reward.ad":"РЕКЛАМА","reward.h2":"Получить +5 игр","reward.p":"В настоящем приложении здесь будет рекламный ролик. В прототипе награда выдаётся сразу.","reward.video":"РЕКЛАМНЫЙ РОЛИК","reward.get":"Получить +5 игр","reward.cancel":"Отмена"},
+en:{
+"home.mvp":"ONE PHONE · PARTY GAME","home.metaPlayers":"players","home.metaPhone":"phone","home.metaRounds":"rounds","home.title":"An ordinary situation.<br><span>Extraordinary people.</span>","home.sub":"One phone for the whole group. Everyone gets a secret role, then you act out the scene together and try to complete your goal.","home.start":"Start game","home.rules":"How to play",
+"rules.back":"← Back","rules.title":"RULES","rules.h2":"How to play","rules.1":"One phone","rules.1p":"Pass the phone from player to player. Each person only looks at their own card and never shows it to anyone else.","rules.2":"Remember your character","rules.2p":"You get a <strong>role, goal and personality</strong>. Your job is not just to complete the goal — you must <strong>act as your character</strong> throughout the whole scene.","rules.main":"🎭 The main rule","rules.mainp":"<strong>You are not completing a task — you are playing a character who needs to complete a task.</strong>","rules.3":"The scene begins","rules.3p":"Once everyone has received a role, put the phone on the table. Everyone starts playing at the same time: talking, acting and reacting to what happens.","rules.4":"Events change the situation","rules.4p":"Unexpected events appear during the game. Do not stop the scene — keep acting and work the event into what is happening.","rules.5":"Vote","rules.5p":"When time is up, everyone chooses the player who acted their role the best.","rules.play":"Got it, play",
+"more.back":"← Back","more.title":"SCENE+","more.h2":"More games","more.sub":"Ads, a scene store and SCENE+ will appear here later.","more.available":"Available games","more.mini":"5 starter games + games for watching ads","more.reward":"📺 Watch ad → +5 games","more.pro":"⭐ SCENE+","more.prosub":"Coming later: all scenes, no ads and extra modes.","more.details":"Details",
+"setup.back":"← Back","setup.title":"SETUP","setup.h2":"Build your game","setup.sub":"Minimum 3 players. One phone.","setup.players":"Players","setup.playersSub":"How many people are playing?","setup.scene":"Scene","setup.variants":"10 options","setup.random":"Random scene","setup.difficulty":"Difficulty","setup.duration":"Duration","setup.deal":"Deal secret roles",
+"names.back":"← Back","names.title":"NAMES","names.h2":"Who is playing?","names.sub":"Enter everyone’s name. We will then randomly shuffle the order.","names.note":"Each name must be unique.","names.continue":"Continue →",
+"pass.secret":"SECRET","pass.show":"Reveal my role","pass.only":"Only you should look now.","pass.hide":"Remember → hide and pass","pass.cover":"The phone is yours.<br><strong>Make sure nobody is looking.</strong>","pass.main":"Main goal","pass.character":"Personality","pass.secretGoal":"Secret goal","pass.restriction":"Restriction",
+"game.back":"← Exit","game.situation":"Situation","game.rule":"Rule","game.defaultRule":"Act out the situation.","game.empty":"Nothing has happened yet.","game.event":"Random event","game.trigger":"Random event","game.finish":"End scene",
+"vote.title":"VOTING","vote.one":"Player 1 / 4","vote.h2":"Rate the player","vote.sub":"Discuss and choose an answer for each point.","vote.confirm":"Confirm ratings","vote.yes":"Yes","vote.no":"No","vote.mainQ":"Did they complete the main goal?","vote.secretQ":"Did they complete the secret goal?","vote.characterQ":"Did they stay in character?","vote.restrictionQ":"Did they follow the restriction?",
+"results.title":"RESULTS","results.done":"Round complete","results.h2":"Round complete","results.sub":"The best player gets the vote.","results.new":"New round","results.home":"Main menu",
+"reward.ad":"ADVERTISEMENT","reward.h2":"Get +5 games","reward.p":"In the real app, a video ad will play here. In this prototype, the reward is granted instantly.","reward.video":"AD VIDEO","reward.get":"Get +5 games","reward.cancel":"Cancel"}
+};
+
+function txt(k){return UI[language][k]||UI.ru[k]||k}
+function contentScene(){return language==='en'?scenesEN[state.scene]:scenes.find(function(x){return x.id===state.scene})}
+function contentRole(index){
+if(state.scene==='gta6'&&state.roles[index]){
+const roleIndex=scenes.find(s=>s.id==='gta6').roles.indexOf(state.roles[index]);
+return language==='en'?scenesEN.gta6.roles[roleIndex]:state.roles[index];
+}
+return language==='en'?scenesEN[state.scene].roles[index]:state.roles[index];
+}
+function contentEvent(id,text){if(language==='en'){const idx=(events[id]||[]).indexOf(text); return (eventsEN[id]||[])[idx]||text}return text}
+
+window.setLanguage=function(lang){language=lang;localStorage.setItem("scena_language",lang);document.documentElement.lang=lang;applyLanguage();renderChoices();if(currentScreen==='names')renderNames();renderPass();if(currentScreen==='voting')renderVotingPlayer();if($("gameScene")&&currentScreen==='game')startGameTextOnly();updateCredits();syncNav(currentScreen);};
+
+function applyLanguage(){
+$("langRu").classList.toggle("active",language==='ru');$("langEn").classList.toggle("active",language==='en');
+const map={"homeMvp":"home.mvp","homeMetaPlayers":"home.metaPlayers","homeMetaPhone":"home.metaPhone","homeMetaRounds":"home.metaRounds","homeTitle":"home.title","homeSub":"home.sub","homeStart":"home.start","homeRules":"home.rules","rulesBack":"rules.back","rulesTitle":"rules.title","rulesH2":"rules.h2","rules1":"rules.1","rules1p":"rules.1p","rules2":"rules.2","rules2p":"rules.2p","rulesMain":"rules.main","rulesMainp":"rules.mainp","rules3":"rules.3","rules3p":"rules.3p","rules4":"rules.4","rules4p":"rules.4p","rules5":"rules.5","rules5p":"rules.5p","rulesPlay":"rules.play","moreBack":"more.back","moreTitle":"more.title","moreH2":"more.h2","moreSub":"more.sub","moreAvailable":"more.available","moreMini":"more.mini","moreReward":"more.reward","morePro":"more.pro","moreProsub":"more.prosub","moreDetails":"more.details","setupBack":"setup.back","setupTitle":"setup.title","setupH2":"setup.h2","setupSub":"setup.sub","setupPlayers":"setup.players","setupPlayersSub":"setup.playersSub","setupScene":"setup.scene","setupVariants":"setup.variants","randomSceneText":"setup.random","setupDifficulty":"setup.difficulty","setupDuration":"setup.duration","setupDeal":"setup.deal","namesBack":"names.back","namesTitle":"names.title","namesH2":"names.h2","namesSub":"names.sub","namesNote":"names.note","namesContinue":"names.continue","coverText":"pass.cover","passShow":"pass.show","passHide":"pass.hide","gameBack":"game.back","gameSituation":"game.situation","gameRule":"game.rule","gameTrigger":"game.trigger","gameFinish":"game.finish","voteTitle":"vote.title","voteOne":"vote.one","voteH2":"vote.h2","voteSub":"vote.sub","voteConfirm":"vote.confirm","resultsTitle":"results.title","resultsDone":"results.done","resultsH2":"results.h2","resultsSub":"results.sub","resultsNew":"results.new","resultsHome":"results.home","rewardAd":"reward.ad","rewardH2":"reward.h2","rewardP":"reward.p","rewardVideo":"reward.video","rewardGet":"reward.get","rewardCancel":"reward.cancel"};
+Object.keys(map).forEach(function(id){const el=$(id);if(!el)return;if(id==='setupScene'){el.innerHTML=txt(map[id])+' <span class="muted" style="font-size:12px;font-weight:700" id="setupVariants">'+txt("setup.variants")+'</span>';}else el.innerHTML=txt(map[id]);});
+$("passSecret").textContent=txt("pass.secret");
+const nav=document.querySelectorAll(".nav-btn");
+if(nav[0])nav[0].innerHTML='<span class="nav-icon">🎭</span>'+(language==='en'?"Play":"Играть");
+if(nav[1])nav[1].innerHTML='<span class="nav-icon">📖</span>'+(language==='en'?"Rules":"Правила");
+if(nav[2])nav[2].innerHTML='<span class="nav-icon">⭐</span>SCENE+';
+}
+
+
+function syncNav(id){
+  const activeMap={home:"home",rules:"rules",setup:"home",names:"home",pass:"home",game:"home",voting:"home",results:"home",more:"more"};
+  const active=activeMap[id]||null;
+  document.querySelectorAll(".nav-btn").forEach(function(btn){
+    btn.classList.toggle("active", btn.dataset.nav===active);
+  });
+}
+
+window.show=function(id){
+const next=$(id);
+const current=$(currentScreen);
+if(!next || next===current || navigating)return;
+
+const order=["home","rules","setup","names","pass","game","voting","results","more"];
+const forward=order.indexOf(id)>=order.indexOf(currentScreen);
+navigating=true;
+
+document.querySelectorAll(".screen").forEach(function(s){
+s.classList.remove("active","from-left");
+s.style.zIndex="0";
+});
+
+next.style.zIndex="2";
+next.classList.add("active");
+next.style.transform=forward?"translateX(105%)":"translateX(-105%)";
+next.style.opacity="0";
+
+requestAnimationFrame(function(){
+requestAnimationFrame(function(){
+next.style.transform="translateX(0)";
+next.style.opacity="1";
+
+if(current){
+current.style.zIndex="1";
+current.style.transform=forward?"translateX(-105%)":"translateX(105%)";
+current.style.opacity="0";
+}
+
+setTimeout(function(){
+if(current){
+current.classList.remove("active");
+current.style.transform="";
+current.style.opacity="";
+}
+next.style.transform="";
+next.style.opacity="";
+currentScreen=id;
+syncNav(id);
+navigating=false;
+window.scrollTo(0,0);
+},360);
+});
+});
+};
+
+window.goSetup=function(){stopTimer();renderChoices();show("setup")};
+
+function updateCredits(){const el=$("gameCredits");if(el)el.textContent=state.credits;localStorage.setItem("scena_credits",state.credits);localStorage.setItem("scena_games_played",state.gamesPlayed)}
+window.openReward=function(){$("rewardModal").classList.add("show")};
+window.closeReward=function(){$("rewardModal").classList.remove("show")};
+window.claimReward=function(){state.credits+=5;updateCredits();closeReward();alert(language==='en'?"Done! +5 games added.":"Готово! +5 игр добавлено.")};
+
+window.changePlayers=function(delta){
+state.players=Math.max(3,Math.min(8,state.players+delta));
+$("playerCount").textContent=state.players;
+if(currentScreen==="names")renderNames();
+};
+
+function renderChoices(){
+const list=language==='en'?Object.keys(scenesEN).map(id=>({id:id,icon:scenes.find(function(x){return x.id===id}).icon,title:scenesEN[id].title,prompt:scenesEN[id].prompt})):scenes;
+$("sceneChoices").innerHTML=list.map(function(s){return '<button class="choice '+(state.scene===s.id?"active":"")+'" onclick="selectScene(\''+s.id+'\')"><strong>'+s.icon+" "+s.title+'</strong><small>'+s.prompt+'</small></button>';}).join("");
+const diff=language==='en'?[{id:"easy",title:"Easy",text:"Role + goal + personality"},{id:"normal",title:"Normal",text:"Adds a secret goal"},{id:"hard",title:"Hard",text:"Secret goal + restriction"}]:difficulties;
+$("difficultyChoices").innerHTML=diff.map(function(d){return '<button class="choice '+(state.difficulty===d.id?"active":"")+'" onclick="selectDifficulty(\''+d.id+'\')"><strong>'+d.title+'</strong><small>'+d.text+'</small></button>';}).join("");
+const dur=language==='en'?[{id:120,title:"2 minutes",text:"Quick round"},{id:180,title:"3 minutes",text:"Recommended"},{id:300,title:"5 minutes",text:"More improvisation"}]:durations;
+$("durationChoices").innerHTML=dur.map(function(d){return '<button class="choice '+(state.duration===d.id?"active":"")+'" onclick="selectDuration('+d.id+')"><strong>'+d.title+'</strong><small>'+d.text+'</small></button>';}).join("");
+const hints=language==='en'?{easy:"🟢 <strong>Easy</strong> — just your main goal and personality. Easy to jump into.",normal:"🟡 <strong>Normal</strong> — adds a secret goal you must keep hidden.",hard:"🔴 <strong>Hard</strong> — secret goal plus a restriction that gets in your way."}:{easy:"🟢 <strong>Легко</strong> — только главная цель и характер. Быстро входишь в игру.",normal:"🟡 <strong>Нормально</strong> — добавляется секретная цель, которую нельзя раскрыть.",hard:"🔴 <strong>Жёстко</strong> — секретная цель плюс ограничение, которое мешает выполнить её."};
+$("difficultyHint").innerHTML=hints[state.difficulty];
+const ss=$("setupSummary"); if(ss){const sc=language==='en'?scenesEN[state.scene]:scenes.find(function(x){return x.id===state.scene});const dn=language==='en'?({easy:"Easy",normal:"Normal",hard:"Hard"}[state.difficulty]):({easy:"Легко",normal:"Нормально",hard:"Жёстко"}[state.difficulty]);const mins=Math.round(state.duration/60);ss.textContent=(language==='en'?state.players+" players · ":state.players+" игрока · ")+sc.title+" · "+dn+" · "+mins+" "+(language==='en'?(mins===1?"minute":"minutes"):(mins===1?"минута":"минут"));}}
+
+
+window.randomScene=function(){const ids=scenes.map(function(s){return s.id});const pool=ids.filter(function(id){return id!==state.scene});const id=pool[Math.floor(Math.random()*pool.length)];state.scene=id;renderChoices();const btn=$("randomSceneBtn");if(btn){btn.animate([{transform:"scale(.98)"},{transform:"scale(1)"}],{duration:180,easing:"ease-out"});}};
+
+window.selectScene=function(id){state.scene=id;renderChoices()};
+window.selectDifficulty=function(id){state.difficulty=id;renderChoices()};
+window.selectDuration=function(v){state.duration=v;renderChoices()};
+
+function shuffle(arr){
+const a=arr.slice();
+for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+return a;
+}
+
+function makeRoles(){
+const scene=scenes.find(function(s){return s.id===state.scene});
+if(scene.id==='gta6'){
+state.roles=shuffle(gtaRoleOrder.slice(0,state.players).map(i=>scene.roles[i]));
+return;
+}
+let pool=shuffle(scene.roles),out=[];
+while(out.length<state.players){
+if(pool.length===0)pool=shuffle(scene.roles);
+out.push(pool.shift());
+}
+state.roles=out;
+}
+
+window.startNames=function(){
+renderNames();
+show("names");
+};
+
+function renderNames(){
+const list=$("nameList");
+if(!list)return;
+const old=Array.from(list.querySelectorAll("input")).map(function(x){return x.value});
+let html="";
+for(let i=0;i<state.players;i++){
+const value=(old[i]!==undefined?old[i]:(state.playerNames[i]||""));
+const ph=language==='en'?"Player "+(i+1):"Игрок "+(i+1);
+html+='<input class="name-input" maxlength="20" autocomplete="off" value="'+String(value).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" placeholder="'+ph+'" aria-label="'+ph+'">';
+}
+list.innerHTML=html;
+}
+
+window.confirmNames=function(){
+const inputs=Array.from(document.querySelectorAll("#nameList .name-input"));
+const names=inputs.map(function(x){return x.value.trim()});
+if(names.some(function(n){return !n})){alert(language==='en'?"Enter a name for every player.":"Введи имя для каждого игрока.");return;}
+const normalized=names.map(function(n){return n.toLocaleLowerCase()});
+if(new Set(normalized).size!==names.length){alert(language==='en'?"Names must be unique.":"Имена должны быть уникальными.");return;}
+state.playerNames=names;
+startPass();
+};
+
+window.startPass=function(){
+if(state.credits<=0){show("more");openReward();return;}
+state.credits--;state.gamesPlayed++;updateCredits();
+makeRoles();state.playerNames=shuffle(state.playerNames);state.pass=0;renderPass();show("pass");
+};
+
+function renderPass(){
+if(!state.roles.length){applyLanguage();return;}
+const r=contentRole(state.pass);
+$("passRole").classList.toggle("gta-role",state.scene==='gta6');
+const player=state.playerNames[state.pass] || (language==='en'?"Player ":"Игрок ")+(state.pass+1);
+$("passProgress").textContent=(state.pass+1)+" / "+state.players;
+$("coverTitle").textContent=player;
+$("coverText").innerHTML=txt("pass.cover");
+$("roleTitle").textContent=player;
+const passHints=language==='en'?{easy:"You only have a main goal and personality.",normal:"You have a secret goal. Do not let others figure it out.",hard:"You have a secret goal and a restriction. Use them without making it obvious."}:{easy:"У тебя только основная цель и характер.",normal:"У тебя есть секретная цель. Не дай её понять другим.",hard:"У тебя есть секретная цель и ограничение. Используй их незаметно."};
+$("passWarning").textContent=passHints[state.difficulty]+(language==='en'?" After this, the screen turns black again.":" После этого экран снова станет чёрным.");
+$("roleIcon").textContent=r[0];$("roleName").textContent=r[1];
+let details='<div class="secret-row"><div class="label">'+txt("pass.main")+'</div><div class="secret-value">'+r[2]+'</div></div>'+'<div class="secret-row"><div class="label">'+txt("pass.character")+'</div><div class="secret-value">'+r[4]+'</div></div>';
+if(state.difficulty==="normal"||state.difficulty==="hard")details+='<div class="secret-row"><div class="label">'+txt("pass.secretGoal")+'</div><div class="secret-value">'+r[3]+'</div></div>';
+if(state.difficulty==="hard")details+='<div class="secret-row"><div class="label">'+txt("pass.restriction")+'</div><div class="secret-value">'+r[5]+'</div></div>';
+$("roleDetails").innerHTML=details;$("passCover").style.display="flex";$("passRole").style.display="flex";$("passFlip").classList.remove("flipped");applyLanguage();
+}
+
+window.revealRole=function(){
+$("passFlip").classList.add("flipped");
+};
+
+window.hideRoleAndPass=function(){
+$("passFlip").classList.remove("flipped");
+
+// Ждём окончания переворота, чтобы следующая карточка не мелькала
+// через обратную сторону во время анимации.
+setTimeout(function(){
+if(state.pass<state.players-1){
+state.pass++;
+renderPass();
+}else{
+startGame();
+}
+},100);
+};
+
+function startGameTextOnly(){const s=contentScene();$("gameScene").textContent=s.title;$("gamePrompt").textContent=s.prompt;$("eventText").textContent=state.scene==='gta6'&&state.usedEvents.length?contentEvent(state.scene,state.usedEvents[state.usedEvents.length-1]):txt("game.empty");}
+
+function startGame(){
+const s=contentScene();
+$("gameScene").textContent=s.title;
+$("gamePrompt").textContent=s.prompt;
+state.time=state.duration;
+state.usedEvents=[];
+$("eventText").textContent=txt("game.empty");
+$("eventText").className="event-empty";
+updateTimer();show("game");stopTimer();
+state.timer=setInterval(function(){
+state.time--;updateTimer();
+if(state.time<=0){stopTimer();finishGame()}
+},1000);
+}
+
+function updateTimer(){
+const m=Math.floor(state.time/60).toString().padStart(2,"0");
+const s=(state.time%60).toString().padStart(2,"0");
+$("timer").textContent=m+":"+s;
+const pct=Math.max(0,(state.time/state.duration)*100);
+if($("timerFill")) $("timerFill").style.width=pct+"%";
+}
+
+function stopTimer(){if(state.timer){clearInterval(state.timer);state.timer=null}}
+
+window.triggerEvent=function(){
+let sceneEvents=events[state.scene]||[];
+if(state.scene==='gta6'){
+const roles=scenes.find(s=>s.id==='gta6').roles;
+sceneEvents=sceneEvents.filter((e,i)=>gtaEventRequires[i]===null||state.roles.includes(roles[gtaEventRequires[i]]));
+}
+let available=sceneEvents.filter(function(e){return !state.usedEvents.includes(e)});
+if(!available.length){state.usedEvents=[];available=sceneEvents.slice()}
+const text=available[Math.floor(Math.random()*available.length)];
+state.usedEvents.push(text);
+$("eventText").textContent=contentEvent(state.scene,text);
+$("eventText").className="event-text";
+$("eventBox").classList.remove("pop");
+void $("eventBox").offsetWidth;
+$("eventBox").classList.add("pop");
+};
+
+window.finishGame=function(){stopTimer();buildVoting();show("voting")};
+
+function voteCriteria(){
+const keys=[{id:"main",label:txt("vote.mainQ"),points:1}];
+if(state.difficulty==="normal"||state.difficulty==="hard")keys.push({id:"secret",label:txt("vote.secretQ"),points:1});
+keys.push({id:"character",label:txt("vote.characterQ"),points:1});
+if(state.difficulty==="hard")keys.push({id:"restriction",label:txt("vote.restrictionQ"),points:1});
+return keys;
+}
+
+function buildVoting(){
+state.votePlayer=0;state.voteRatings=[];renderVotingPlayer();
+}
+
+function renderVotingPlayer(){
+const criteria=voteCriteria();
+const p=state.votePlayer;
+const name=state.playerNames[p] || (language==='en'?"Player ":"Игрок ")+(p+1);
+state.voteRatings[p]={};
+$("voteOne").textContent=name+" / "+state.players;
+let html='<div class="vote-player"><div class="vote-player-head"><div class="vote-player-name">'+name+'</div><div class="vote-progress">'+(p+1)+' / '+state.players+'</div></div>';
+criteria.forEach(function(c){
+html+='<div class="vote-criterion"><div class="vote-question">'+c.label+'</div><div class="vote-options"><button class="vote-option" id="vote-'+c.id+'-yes" onclick="setCriterion(\''+c.id+'\',true)">'+txt("vote.yes")+'</button><button class="vote-option no" id="vote-'+c.id+'-no" onclick="setCriterion(\''+c.id+'\',false)">'+txt("vote.no")+'</button></div></div>';
+});
+html+='</div>';
+$("voteList").innerHTML=html;
+$("voteConfirm").disabled=true;
+applyLanguage();
+}
+
+window.setCriterion=function(id,value){
+state.voteRatings[state.votePlayer][id]=value;
+$("vote-"+id+"-yes").classList.toggle("active",value===true);
+$("vote-"+id+"-no").classList.toggle("active",value===false);
+const complete=voteCriteria().every(function(c){return typeof state.voteRatings[state.votePlayer][c.id]==="boolean"});
+$("voteConfirm").disabled=!complete;
+};
+
+window.confirmPlayerRating=function(){
+const criteria=voteCriteria();
+const p=state.votePlayer;
+if(!criteria.every(function(c){return typeof state.voteRatings[p][c.id]==="boolean"}))return;
+if(p<state.players-1){state.votePlayer++;renderVotingPlayer();return;}
+finishVoting();
+};
+
+window.finishVoting=function(){
+let scores=[];
+for(let i=0;i<state.players;i++){
+let rating=state.voteRatings[i]||{};
+let score=voteCriteria().reduce(function(sum,c){return sum+(rating[c.id]===true?1:0)},0);
+ scores.push({p:i+1,name:state.playerNames[i]||((language==='en'?"Player ":"Игрок ")+(i+1)),s:score});
+}
+scores.sort(function(a,b){return b.s-a.s||a.p-b.p});
+const max=voteCriteria().length;
+$("resultList").innerHTML='<div style="padding-bottom:12px;color:#92929d;font-size:12px;font-weight:800">'+(language==='en'?"Points for completed goals and roleplay":"Баллы за выполненные цели и отыгрыш")+' · '+max+' '+(language==='en'?"max":"макс.")+'</div>'+scores.map(function(x,i){
+return '<div class="result-row"><div class="rank">'+(i===0&&x.s?'🏆':'#'+(i+1))+'</div><div>'+x.name+'</div><div class="score">'+x.s+'/'+max+'</div></div>'; 
+}).join("");
+show("results");
+};
+
+window.quitGame=function(){
+if(confirm(language==='en'?"End the current scene?":"Закончить текущую сцену?")){stopTimer();show("home")}
+};
+
+window.addEventListener("error",function(e){
+const box=$("error");box.textContent="Ошибка приложения: "+(e.message||"неизвестная ошибка");box.style.display="block";
+});
+
+renderChoices();
+updateCredits();
+applyLanguage();
+syncNav(currentScreen);
+$("playerCount").textContent=state.players;
+})();
+</script>
+<script>
+/* Telegram integration. No bot token, accounts or user data collection. */
+(function () {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg || (tg.platform === 'unknown' && !tg.initData)) return;
+  const root = document.documentElement;
+  root.classList.add('telegram-mini-app');
+  function updateViewport() {
+    const h = Number(tg.viewportStableHeight) || window.innerHeight;
+    if (h > 0) root.style.setProperty('--scena-tg-height', h + 'px');
+    const safe = tg.safeAreaInset || {};
+    const content = tg.contentSafeAreaInset || {};
+    for (const edge of ['top', 'bottom', 'left', 'right']) {
+      const a = Math.max(0, Number(safe[edge]) || 0);
+      const b = Math.max(0, Number(content[edge]) || 0);
+      root.style.setProperty('--scena-tg-' + edge, (a + b) + 'px');
+    }
+  }
+  function tryCall(method, ...args) {
+    try { if (typeof tg[method] === 'function') tg[method](...args); }
+    catch (_) { /* Older clients may not support all optional methods. */ }
+  }
+  updateViewport();
+  tryCall('onEvent', 'viewportChanged', updateViewport);
+  tryCall('onEvent', 'safeAreaChanged', updateViewport);
+  tryCall('onEvent', 'contentSafeAreaChanged', updateViewport);
+  window.addEventListener('resize', updateViewport);
+  tryCall('setHeaderColor', '#09090b');
+  tryCall('setBackgroundColor', '#09090b');
+  tryCall('setBottomBarColor', '#09090b');
+  tryCall('ready');
+  tryCall('expand');
+  updateViewport();
+})();
+</script>
+</body>
+</html>
