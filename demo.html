@@ -2542,6 +2542,117 @@ const sceneBriefings={
 };
 
 const openingLines={"store": [0, "Здравствуйте. Я вчера купил у вас этот чайник, а сегодня он уже не работает. Что мы можем с этим сделать?", "Hello. I bought this kettle here yesterday, and it has already stopped working. What can we do about it?"], "airport": [0, "Извините, мне кажется, наши чемоданы перепутались. Давайте разберёмся, пока не закончилась посадка.", "Excuse me, I think our suitcases have been mixed up. Can we sort this out before boarding closes?"], "interview": [2, "Спасибо, что пришли. Прежде чем принять решение, хочу обсудить, как вы справитесь с недовольным гостем.", "Thanks for coming. Before we decide, I would like to discuss how you would handle an unhappy guest."], "restaurant": [0, "Извините, я заказывал стейк, а мне принесли пасту. У меня осталось всего десять минут.", "Excuse me, I ordered steak, but I received pasta. I only have ten minutes left."], "hotel": [1, "Прошу прощения, но у нас накладка: в системе две брони на номер 204. Давайте найдём решение.", "I am sorry, but there is a problem: our system has two bookings for room 204. Let us find a solution."], "school": [1, "Ребята, до открытия выставки десять минут, а главного плаката нет. Кто-нибудь знает, где он?", "Everyone, the exhibition opens in ten minutes, and our main poster is missing. Does anyone know where it is?"], "office": [0, "Коллеги, в отчёте 120 гостей, а в списке 108. Клиенту пора заказывать питание. Что будем делать?", "Team, the report says 120 guests, but the list says 108. The client needs to order catering. What should we do?"], "train": [0, "Скажите, пожалуйста, мы ещё успеем на поезд в 16:00? Почему мы стоим?", "Excuse me, can we still make the 16:00 train? Why have we stopped?"], "wedding": [0, "Друзья, до конца аренды десять минут. Давайте решим, чем закончим этот вечер.", "Friends, we have ten minutes before the booking ends. Let us decide how to finish the evening."], "gta6": [0, "Ну что, наконец-то собрались! Давайте сразу договоримся, кто первым берёт геймпад и что будем делать, когда придётся расходиться.", "We finally got together! Let us agree who gets the controller first and what we will do when it is time to leave."]};
+scenes.push({
+  "id": "bus",
+  "title": "Автобус",
+  "icon": "🚌",
+  "prompt": "Автобус попал в небольшую аварию. Никто не пострадал, но поездка прервана. Мама с ребёнком остались выяснять отношения с водителем.",
+  "roles": [
+    [
+      "👨‍✈️",
+      "Водитель",
+      "Добейся, чтобы женщина признала, что ты пытался предотвратить аварию, а не специально подвергал пассажиров опасности.",
+      "Добейся, чтобы ребёнок хотя бы один раз открыто встал на твою сторону в споре с матерью.",
+      "Уставший, опытный, саркастичный. Не терпишь, когда тебя учат выполнять твою работу.",
+      "Ни разу не перебивай ребёнка, даже если его перебивает собственная мать.",
+      "Ты работаешь водителем автобуса уже 15 лет. Сегодня у тебя последняя поездка перед окончанием смены. Ты попытался избежать аварии и считаешь, что в сложившейся ситуации поступил правильно. Все пассажиры уже разошлись, кроме одной возмущённой женщины с ребёнком. Тебе необходимо спокойно разобраться с ней и закончить оформление происшествия. Ты устал, но прекрасно понимаешь, что очередной скандал тебе совершенно ни к чему."
+    ],
+    [
+      "😡",
+      "Мама",
+      "Добейся, чтобы водитель лично извинился перед твоим ребёнком за произошедшее и признал, что понимает причину твоего возмущения.",
+      "Добейся, чтобы ребёнок хотя бы один раз самостоятельно поддержал твою претензию к водителю.",
+      "Скандальная, эмоциональная, гиперопекающая. Любишь ссылаться на свои права и рассказывать окружающим, как правильно поступать.",
+      "В каждом новом аргументе хотя бы косвенно упоминай своего ребёнка.",
+      "Ты ехала отвозить своего ребёнка на день рождения его друга. Ты и так не любишь общественный транспорт, а после произошедшей аварии окончательно убедилась, что водители совершенно не думают о пассажирах. С твоим ребёнком всё в порядке, но тебя возмущает, что водитель до сих пор лично перед вами не извинился. Ты считаешь, что не можешь просто уйти и оставить произошедшее без внимания. При этом ты уверена, что лучше самого ребёнка знаешь, что он чувствует и чего хочет."
+    ],
+    [
+      "🙄",
+      "Ребёнок — 14 лет",
+      "Уговори маму закончить разбирательство и продолжить поездку на день рождения.",
+      "Добейся, чтобы мама сама спросила твоё мнение, прежде чем принять окончательное решение.",
+      "Саркастичный подросток. Стесняешься поведения матери, раздражаешься, когда с тобой обращаются как с маленьким ребёнком.",
+      "Нельзя напрямую просить маму замолчать.",
+      "Сегодня день рождения твоего друга, которого ты давно не видел. Все остальные уже собираются у него дома, а ты застрял возле автобуса вместе с матерью, которая устроила очередное разбирательство. Во время аварии ты немного испугался, но сейчас чувствуешь себя нормально. Тебе кажется, что водитель действительно пытался избежать столкновения. Больше всего тебя раздражает, что мама постоянно говорит от твоего имени, даже не спрашивая твоего мнения. Ты хочешь поскорее закончить этот разговор и попасть на праздник."
+    ]
+  ]
+});
+scenesEN.bus={
+  "title": "Bus",
+  "prompt": "A bus has been involved in a minor collision. Nobody is hurt, but the journey is interrupted. A mother and her child stay behind to confront the driver.",
+  "roles": [
+    [
+      "👨‍✈️",
+      "Driver",
+      "Get the mother to acknowledge that you tried to prevent the collision rather than deliberately putting passengers at risk.",
+      "Get the child to openly take your side at least once in the argument with their mother.",
+      "Tired, experienced and sarcastic. You dislike being told how to do your job.",
+      "Never interrupt the child, even if their mother does.",
+      "You have driven buses for 15 years. This was your last trip before the end of your shift. You tried to avoid a collision and believe you did the right thing. Everyone has left except an angry mother and her child. You need to resolve the argument calmly and finish reporting the incident. You are tired and the last thing you need is another argument."
+    ],
+    [
+      "😡",
+      "Mother",
+      "Get the driver to personally apologize to your child for what happened and acknowledge that he understands why you are upset.",
+      "Get the child to independently support your complaint against the driver at least once.",
+      "Argumentative, emotional and overprotective. You like citing your rights and telling others how things should be done.",
+      "Mention your child, at least indirectly, in every new argument.",
+      "You were taking your child to a friend’s birthday party. You already disliked public transport, and this collision has convinced you that drivers do not think about passengers. Your child is fine, but you are upset that the driver has not personally apologized. You cannot simply walk away without addressing what happened. You are certain you know better than your child how they feel and what they want."
+    ],
+    [
+      "🙄",
+      "Child — age 14",
+      "Convince your mother to end the argument and continue the journey to the birthday party.",
+      "Get your mother to ask for your opinion herself before making a final decision.",
+      "Sarcastic teenager. You are embarrassed by your mother’s behavior and dislike being treated like a small child.",
+      "Do not directly ask your mother to be quiet.",
+      "Today is the birthday of a friend you have not seen for a long time. Everyone else is gathering at their house while you are stuck by the bus as your mother argues. You were frightened during the collision but feel fine now. You think the driver really tried to avoid it. You are most annoyed that your mother keeps speaking for you without asking your opinion. You want to end the conversation and get to the party."
+    ]
+  ]
+};
+sceneBriefings.bus=[
+  [
+    "Обычная поездка на городском автобусе внезапно заканчивается небольшой аварией. Перед автобусом неожиданно затормозил автомобиль. Водитель попытался избежать столкновения, резко нажав на тормоз, однако аварии избежать не удалось.",
+    "Никто не пострадал, но автобус не может продолжить движение. Водитель сообщил о происшествии диспетчеру, пассажиры покинули салон и отправились по своим делам.",
+    "Однако одна женщина со своим 14-летним ребёнком осталась возле автобуса. Она возмущена произошедшим и намерена разобраться с водителем. Водитель считает, что сделал всё возможное, а ребёнок совершенно не заинтересован в продолжении скандала.",
+    "У каждого свои планы, свои аргументы и своё представление о произошедшем. С этого момента начинается ваша сцена."
+  ],
+  [
+    "An ordinary city bus journey ends in a minor collision. A car in front of the bus suddenly brakes. The driver brakes sharply in an attempt to avoid the collision, but cannot prevent it.",
+    "Nobody is hurt, but the bus cannot continue. The driver reports the incident to dispatch, and the passengers leave the bus and go about their business.",
+    "One woman and her 14-year-old child stay by the bus. She is upset and wants to confront the driver. The driver believes he did everything he could, and the child has no interest in continuing the argument.",
+    "Everyone has their own plans, arguments and understanding of what happened. Your scene begins here."
+  ]
+];
+events.bus=[
+  "Диспетчер сообщает, что следующий автобус прибудет через 5 минут.",
+  "Ребёнку приходит сообщение от друга: все уже собрались и ждут только его.",
+  "Выясняется, что один из пассажиров видел произошедшее и считает, что водитель пытался избежать столкновения.",
+  "Диспетчер просит водителя кратко изложить обстоятельства происшествия. Женщина требует, чтобы её мнение тоже учли.",
+  "Ребёнок вспоминает, что мама отвлекала его разговором и он практически не видел самого момента аварии.",
+  "Транспортная компания предлагает пассажирам продолжить поездку на другом автобусе без дополнительной оплаты."
+];
+eventsEN.bus=[
+  "Dispatch says the next bus will arrive in five minutes.",
+  "The child receives a message from their friend: everyone has arrived and is waiting for them.",
+  "It turns out that another passenger witnessed the incident and believes the driver tried to avoid the collision.",
+  "Dispatch asks the driver for a brief account of the incident. The mother insists that her view be included too.",
+  "The child remembers that their mother was talking to them, so they barely saw the collision itself.",
+  "The transport company offers passengers a free onward journey on another bus."
+];
+openingLines.bus=[
+  1,
+  "Мужчина, вы вообще нормально себя чувствуете? У меня тут ребёнок ехал! Вы представляете, как он испугался?!",
+  "Excuse me, are you serious? My child was on this bus! Do you have any idea how frightened they were?!"
+];
+// Approved exact casts, original indices retained for translation, opening lines and receipts.
+const fixedCasts={bus:[0,1,2],store:[0,1,2,3],airport:[0,1,2,6],interview:[0,1,2,3],hotel:[0,1,2,6],restaurant:[0,1,2,6,4],school:[0,1,2,3,4],office:[0,1,2,3,4],gta6:[0,1,2,4,3,5],wedding:[0,1,2,3,4,6]};
+function eligibleScenes(n=state.players){return scenes.filter(s=>s.id==='train'||fixedCasts[s.id]?.length===n);}
+function isEligible(id,n=state.players){return eligibleScenes(n).some(s=>s.id===id);}
+function castIndices(id,n=state.players){return fixedCasts[id]?.length===n?fixedCasts[id].slice():id==='train'?Array.from({length:n},(_,i)=>i):[];}
+function ensureScene(){if(!isEligible(state.scene)){state.scene=eligibleScenes()[0].id;folder=null;}}
+function updateSceneCount(){const el=$('setupVariants');if(el){const n=eligibleScenes().length;el.textContent=language==='en'?n+(n===1?' option':' options'):n+(n===1?' вариант':n>=2&&n<=4?' варианта':' вариантов');}}
+
 function contentScene(){return language==='en'?scenesEN[state.scene]:scenes.find(function(x){return x.id===state.scene})}
 function contentRole(index){
 if(state.scene==='gta6'&&state.roles[index]){
@@ -2764,6 +2875,7 @@ function renderPlayerPicker(){
   $('playersH2').textContent=ru?'Сколько вас сегодня?':'How many are playing?';
   $('playersSub').textContent=ru?'Выбери количество игроков.':'Choose the number of players.';
   $('setupSub').textContent=ru?`${state.players} ${state.players<5?'игрока':'игроков'} · Один телефон`:`${state.players} players · One phone`;
+  updateSceneCount();
   const panel=$('playerCountChoices');
   panel.replaceChildren(...Array.from({length:6},(_,i)=>{
     const n=i+3, button=document.createElement('button');
@@ -2777,12 +2889,12 @@ function renderPlayerPicker(){
 }
 window.selectPlayerCount=function(n){
   if(currentScreen!=='players'||navigating||!Number.isInteger(n)||n<3||n>8)return;
-  state.players=n;folder=null;renderChoices();show('setup');
+  state.players=n;folder=null;ensureScene();renderChoices();show('setup');
 };
 
 function renderHostNotes(){
   const roles=contentScene().roles;
-  const cast=state.scene==='gta6'?gtaRoleOrder.slice(0,state.players).map(i=>roles[i]):roles.slice(0,state.players);
+  const cast=castIndices(state.scene).map(i=>roles[i]);
   $('hostRoles').replaceChildren(...cast.map(role=>{
     const row=document.createElement('p');
     row.textContent=role[1]+' · '+role[2];
@@ -2797,7 +2909,7 @@ function renderCastPreview() {
     preview.replaceChildren();
     return;
   }
-  const roles = contentScene().roles.slice(0, state.players);
+  const roles = castIndices(state.scene).map(i=>contentScene().roles[i]);
   const label = document.createElement('strong');
   label.textContent = language === 'en' ? 'Cast for this round' : 'Состав на эту партию';
   preview.replaceChildren(label, document.createElement('br'),
@@ -2810,7 +2922,7 @@ const collections = [
   ['everyday','☕ Обычный день','☕ An ordinary day',['store','restaurant']],
   ['work','💼 Взрослые дела','💼 Grown-up business',['office','interview','school']],
   ['away','✈️ Не дома','✈️ Away from home',['airport','hotel']],
-  ['wrong','⚡ Что-то пошло не так','⚡ Something went wrong',['train']],
+  ['wrong','⚡ Что-то пошло не так','⚡ Something went wrong',['train','bus']],
   ['fantasy','🌌 А что, если…','🌌 What if…',[]]
 ];
 let folder=null;
@@ -2837,9 +2949,10 @@ function renderFolders(list) {
   return [];
 }
 function renderChoices(){
+ensureScene();
 renderPlayerPicker();
 renderCastPreview();
-const list=language==='en'?Object.keys(scenesEN).map(id=>({id:id,icon:scenes.find(function(x){return x.id===id}).icon,title:scenesEN[id].title,prompt:scenesEN[id].prompt})):scenes;
+const list=eligibleScenes().map(s=>language==='en'?{id:s.id,icon:s.icon,title:scenesEN[s.id].title,prompt:scenesEN[s.id].prompt}:s);
 $("sceneChoices").innerHTML=renderFolders(list).map(function(s){return '<button class="choice '+(state.scene===s.id?"active":"")+'" onclick="selectScene(\''+s.id+'\')"><strong>'+s.icon+" "+s.title+'</strong><small>'+s.prompt+'</small></button>';}).join("");
 const diff=language==='en'?[{id:"easy",title:"Easy",text:"Role + goal + personality"},{id:"normal",title:"Normal",text:"Adds a secret goal"},{id:"hard",title:"Hard",text:"Secret goal + restriction"}]:difficulties;
 $("difficultyChoices").innerHTML=diff.map(function(d){return '<button class="choice '+(state.difficulty===d.id?"active":"")+'" onclick="selectDifficulty(\''+d.id+'\')"><strong>'+d.title+'</strong><small>'+d.text+'</small></button>';}).join("");
@@ -2850,9 +2963,9 @@ $("difficultyHint").innerHTML=hints[state.difficulty];
 const ss=$("setupSummary"); if(ss){const sc=language==='en'?scenesEN[state.scene]:scenes.find(function(x){return x.id===state.scene});const dn=language==='en'?({easy:"Easy",normal:"Normal",hard:"Hard"}[state.difficulty]):({easy:"Легко",normal:"Нормально",hard:"Жёстко"}[state.difficulty]);const mins=Math.round(state.duration/60);ss.textContent=(language==='en'?state.players+" players · ":state.players+(state.players<5?" игрока · ":" игроков · "))+sc.title+" · "+dn+" · "+mins+" "+(language==='en'?(mins===1?"minute":"minutes"):(mins===1?"минута":"минут"));}}
 
 
-window.randomScene=function(){const ids=scenes.map(function(s){return s.id});const pool=ids.filter(function(id){return id!==state.scene});const id=pool[Math.floor(Math.random()*pool.length)];state.scene=id;folder=collections.find(c=>c[3]?.includes(id))?.[0]||'all';renderChoices();const btn=$("randomSceneBtn");if(btn){btn.animate([{transform:"scale(.98)"},{transform:"scale(1)"}],{duration:600,easing:"ease-out"});}};
+window.randomScene=function(){const ids=eligibleScenes().map(s=>s.id);const other=ids.filter(id=>id!==state.scene);const pool=other.length?other:ids;const id=pool[Math.floor(Math.random()*pool.length)];state.scene=id;folder=collections.find(c=>c[3]?.includes(id))?.[0]||'all';renderChoices();const btn=$("randomSceneBtn");if(btn){btn.animate([{transform:"scale(.98)"},{transform:"scale(1)"}],{duration:600,easing:"ease-out"});}};
 
-window.selectScene=function(id){state.scene=id;renderChoices()};
+window.selectScene=function(id){if(!isEligible(id))return;state.scene=id;renderChoices()};
 window.selectDifficulty=function(id){state.difficulty=id;renderChoices()};
 window.selectDuration=function(v){state.duration=v;renderChoices()};
 
@@ -2863,16 +2976,13 @@ return a;
 }
 
 function makeRoles(){
-const scene=scenes.find(function(s){return s.id===state.scene});
-if(scene.id==='gta6'){
-state.roles=shuffle(gtaRoleOrder.slice(0,state.players).map(i=>scene.roles[i]));
-return;
-}
-// В обычных сценах карточки расположены по очереди вступления в конфликт.
-state.roles = shuffle(scene.roles.slice(0, state.players));
+const scene=scenes.find(s=>s.id===state.scene),indices=castIndices(state.scene);
+if(!scene||indices.length!==state.players)throw Error('Invalid scene or cast');
+state.roles=shuffle(indices.map(i=>scene.roles[i]));
 }
 
 window.startNames=function(){
+if(!isEligible(state.scene))return;
 renderNames();
 show("names");
 };
@@ -2927,7 +3037,8 @@ window.resumeDeal=async function() {
     const saved=JSON.parse(readRound());
     if(!saved)throw Error('cards');
     const scene=scenes.find(s=>s.id===saved.scene);
-    if(!scene || !Number.isInteger(saved.players) || saved.players<3 || saved.players>8 ||
+    if(!scene || !Number.isInteger(saved.players) || saved.players<3 || saved.players>8 || !isEligible(saved.scene,saved.players) ||
+       !Array.isArray(saved.roles) || new Set(saved.roles).size!==saved.players || !saved.roles.every(i=>castIndices(saved.scene,saved.players).includes(i)) ||
        saved.roles.length!==saved.players || !saved.roles.every(i=>Number.isInteger(i)&&scene.roles[i]) ||
        saved.names.length!==saved.players || !saved.names.every(n=>typeof n==='string') ||
        !Number.isInteger(saved.pass)||saved.pass<0||saved.pass>=saved.players ||
@@ -3088,9 +3199,11 @@ const roles=scenes.find(s=>s.id==='gta6').roles;
 sceneEvents=sceneEvents.filter((e,i)=>gtaEventRequires[i]===null||state.roles.includes(roles[gtaEventRequires[i]]));
 }
 // В обычных сценах четыре общих события, затем по одному для четвёртой и пятой роли.
-if (state.scene !== 'gta6') {
-  const availableCount = 4 + Math.min(2, state.players - 3);
-  sceneEvents = sceneEvents.slice(0, availableCount);
+if (state.scene==='train') {
+  sceneEvents=sceneEvents.slice(0,4+Math.min(2,state.players-3));
+} else if(state.scene!=='gta6'&&state.scene!=='bus') {
+  const allowed={store:[0,1,2,3,4],airport:[0,1,2,3],interview:[0,1,2,3,4],restaurant:[0,1,2,3,5],hotel:[0,1,2,3],school:[0,1,2,3,4,5],office:[0,1,2,3,4,5],wedding:[0,1,2,3,4,5]};
+  sceneEvents=sceneEvents.filter((_,i)=>allowed[state.scene].includes(i));
 }
 let available=sceneEvents.filter(function(e){return !state.usedEvents.includes(e)});
 if(!available.length){state.usedEvents=[];available=sceneEvents.slice()}
