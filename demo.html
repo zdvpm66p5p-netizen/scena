@@ -2979,6 +2979,246 @@ openingLines.parents=[
 ];
 // Approved exact casts, original indices retained for translation, opening lines and receipts.
 const fixedCasts={parents:[0,1,2,3],fortune:[0,1,2],future:[0,1,2],bus:[0,1,2],store:[0,1,2,3],airport:[0,1,2,6],interview:[0,1,2,3],hotel:[0,1,2,6],restaurant:[0,1,2,6,4],school:[0,1,2,3,4],office:[0,1,2,3,4],gta6:[0,1,2,4,3,5],wedding:[0,1,2,3,4,6]};
+
+// Additional fixed-size scenes (demo only).
+scenes.push({id:"lostDog", icon:"🐕", title:"Чужая собака",
+  prompt:"Трое друзей возвращаются домой после прогулки и обнаруживают потерявшуюся домашнюю собаку с ошейником. Хозяина поблизости нет. Необходимо решить, что делать с собакой, кто займётся поиском хозяина и где она проведёт ближайшие часы.",
+  roles:[
+  ["🐾","Любитель животных","Добиться, чтобы компания доверила тебе одну из главных обязанностей по уходу за собакой.","Придумать собаке кличку и добиться, чтобы кто-нибудь использовал её дважды.","Восторженный, воспринимаешь собаку практически как человека.","Нельзя первым предлагать забрать собаку домой.","Давно мечтаешь о собаке и хочешь доказать, что справишься."],
+  ["🧼","Брезгливый друг","Получить полезную обязанность, которая не требует физического контакта с собакой.","Добиться, чтобы кто-нибудь предложил тебе помыть руки или воспользоваться антисептиком.","Брезгливый, чрезмерно осторожный.","Нельзя признавать свой страх или отвращение к животным.","Ты не любишь животных, но не хочешь выглядеть бессердечным."],
+  ["⌚","Торопящийся друг","Организовать распределение обязанностей между всеми тремя участниками.","Добиться, чтобы кто-нибудь самостоятельно предложил тебе идти по своим делам.","Нетерпеливый, постоянно ускоряешь разговор.","Нельзя раскрывать, куда именно ты торопишься.","У тебя скоро важная встреча, но ты не хочешь бросать друзей."]
+]});
+scenesEN.lostDog={title:"Someone Else’s Dog", prompt:"Three friends find a dog wearing a collar on their way home. Nobody nearby seems to own it. Who will look after it for the next few hours, and who will track down the owner?",
+  roles:[
+  ["🐾","Animal lover","Get the group to trust you with a major part of the dog’s care.","Give the dog a name and get someone else to use it twice.","Enthusiastic. You treat the dog like a person.","Don’t be the first to suggest taking the dog home.","You’ve always wanted a dog. Here’s your chance to prove you’re responsible."],
+  ["🧼","Squeamish friend","Take on a useful task that involves no physical contact with the dog.","Get someone to suggest you wash your hands or use hand sanitiser.","Squeamish and overly cautious.","Don’t admit that animals scare you or gross you out.","You dislike animals but don’t want to seem heartless."],
+  ["⌚","Friend in a hurry","Organise the work so all three of you have a job.","Get someone to suggest on their own that you head off.","Impatient. You keep rushing the discussion.","Don’t say exactly where you’re going.","You have an important meeting soon but don’t want to abandon your friends."]
+]};
+events.lostDog=["На ошейнике обнаруживается почти стёртая надпись.","В домовом чате появляется объявление о пропавшей собаке похожего окраса.","Начинается сильный дождь."];
+eventsEN.lostDog=["You spot some faded writing on the collar.","Someone in the building chat is looking for a dog with similar markings.","It starts pouring."];
+sceneBriefings.lostDog=[["Трое друзей возвращаются домой после прогулки и обнаруживают потерявшуюся домашнюю собаку с ошейником. Хозяина поблизости нет. Необходимо решить, что делать с собакой, кто займётся поиском хозяина и где она проведёт ближайшие часы.","Кто останется с собакой, пока остальные ищут хозяина?"],["Three friends find a dog wearing a collar on their way home. Nobody nearby seems to own it. Who will look after it for the next few hours, and who will track down the owner?","Who’s staying with the dog while the others look for the owner?"]];
+openingLines.lostDog=[0,"Смотрите, ошейник есть, а рядом никого. Кто может немного задержаться?","Look, there’s a collar, but no one’s around. Who can stay for a bit?"];
+fixedCasts.lostDog=[0,1,2];
+
+scenes.push({id:"cafePhoto", icon:"📸", title:"Палевная фотография",
+  prompt:"Трое друзей сделали совместную фотографию в кафе. Один получился идеально, второй крайне неудачно, а третий обнаружил на заднем плане знакомого, которому ранее сказал, что заболел и не сможет встретиться. Друзья обсуждают публикацию фотографии.",
+  roles:[
+  ["🤳","Начинающий блогер","Получить согласие хотя бы одного друга на совместную публикацию фотографии в согласованном варианте.","Добиться, чтобы кто-нибудь самостоятельно предложил идею для подписи.","Самовлюблённый, постоянно переводишь разговор на себя.","Нельзя первым предлагать переснять фотографию.","Ты идеально вышел на снимке и уже открыл редактор."],
+  ["😬","Неудачно получившийся друг","Добиться согласования с тобой фотографии перед публикацией.","Получить два разных комплимента.","Неуверенный, болезненно воспринимаешь критику.","Нельзя прямо говорить, что ты плохо получился.","Камера поймала тебя в момент, когда ты чихал."],
+  ["🫣","Человек с секретом","Убедить хотя бы одного друга поддержать изменение заднего плана фотографии или выбор другого места для съёмки.","Добиться, чтобы кто-нибудь предложил покинуть кафе.","Нервный, подозрительный.","Нельзя раскрывать личность знакомого и причину беспокойства.","Ты отменил встречу из-за «болезни». Этот знакомый попал в кадр."]
+]});
+scenesEN.cafePhoto={title:"Caught on Camera", prompt:"Three friends take a group photo at a café. One looks great, another looks awful and the third spots someone in the background they cancelled on, claiming to be ill. Should the photo go online?",
+  roles:[
+  ["🤳","Aspiring influencer","Get at least one friend to agree to a joint post using a version you’ve agreed on.","Get someone to come up with a caption idea unprompted.","Vain. You always steer the conversation back to yourself.","Don’t be the first to suggest a retake.","You look perfect in this shot and already have the editor open."],
+  ["😬","Friend caught mid-sneeze","Make sure the others agree to get your approval before posting the photo.","Receive two different compliments.","Insecure and very sensitive to criticism.","Don’t say outright that you look bad in the photo.","The camera caught you just as you sneezed."],
+  ["🫣","Friend with a secret","Get at least one friend to back editing the background or taking the photo elsewhere.","Get someone to suggest leaving the café.","Nervous and suspicious.","Don’t reveal who you recognised or why you’re worried.","You called off a meeting claiming you were ill. The person you stood up is in the shot."]
+]};
+events.cafePhoto=["Знакомый начинает оглядываться по сторонам.","Официант предлагает помочь с фотографированием.","В кафе неожиданно выключается часть освещения."];
+eventsEN.cafePhoto=["The person in the background starts looking around.","A waiter offers to take a photo for you.","Some of the café lights suddenly go out."];
+sceneBriefings.cafePhoto=[["Трое друзей сделали совместную фотографию в кафе. Один получился идеально, второй крайне неудачно, а третий обнаружил на заднем плане знакомого, которому ранее сказал, что заболел и не сможет встретиться. Друзья обсуждают публикацию фотографии.","Какой вариант снимка устроит всех троих? Договоритесь, кто его проверит перед публикацией."],["Three friends take a group photo at a café. One looks great, another looks awful and the third spots someone in the background they cancelled on, claiming to be ill. Should the photo go online?","What version could all three of you live with? Decide who gets to check it before it goes online."]];
+openingLines.cafePhoto=[0,"У меня впервые за месяц нормальная фотка. Что вас в ней смущает?","I finally look good in a photo. What’s wrong with this one?"];
+fixedCasts.cafePhoto=[0,1,2];
+
+scenes.push({id:"brokenTV", icon:"📺", title:"Разбитый телевизор",
+  prompt:"Родители уехали на выходные и запретили приглашать гостей. Во время встречи друзей колонка упала на телевизор и разбила его. Родители неожиданно сообщили, что скоро вернутся.",
+  roles:[
+  ["🏠","Хозяин квартиры","Добиться от двух друзей конкретной помощи в решении проблемы.","Уговорить кого-нибудь остаться на разговор с родителями.","Паникёр.","Нельзя напрямую требовать деньги.","Ты уговорил друзей зайти ненадолго, пока родителей нет."],
+  ["🛋️","Виновник","Получить поддержку хотя бы одного человека в вопросе разделения ответственности за ремонт.","Добиться, чтобы кто-нибудь назвал произошедшее несчастным случаем.","Хитрый, пытаешься смягчить собственную вину.","Нельзя обвинять других в повреждении телевизора.","Ты бросил подушку, которая задела колонку."],
+  ["👀","Свидетель","Восстановить последовательность произошедшего и получить подтверждение двух участников.","Добиться, чтобы кто-нибудь выступил в защиту виновника.","Справедливый, нерешительный.","Нельзя первым называть виновника.","Ты видел произошедшее, но виновник является твоим лучшим другом."],
+  ["👋","Случайный гость","Предложить способ решения проблемы, который поддержат два человека.","Получить приглашение на следующую встречу.","Чрезмерно дружелюбный.","Нельзя ссылаться на то, что ты пришёл позже остальных.","Ты пришёл буквально за минуту до происшествия и практически никого не знаешь."]
+]});
+scenesEN.brokenTV={title:"The Broken TV", prompt:"The host’s parents went away for the weekend and banned guests. During a get-together a speaker fell onto the TV and broke it. The parents have just said they’ll be back soon.",
+  roles:[
+  ["🏠","Host","Get two friends to offer specific help with the problem.","Talk someone into staying to face your parents with you.","Quick to panic.","Don’t demand money directly.","You invited everyone over for a quick visit while your parents were away."],
+  ["🛋️","Culprit","Get at least one person to back sharing responsibility for the repair.","Get someone to call it an accident.","Crafty. You play down your part.","Don’t blame anyone else for breaking the TV.","You threw the cushion that knocked the speaker over."],
+  ["👀","Witness","Reconstruct the sequence of events and get two people to confirm it.","Get someone to defend the culprit.","Fair but hesitant.","Don’t be the first to name the culprit.","You saw it happen, but the culprit is your best friend."],
+  ["👋","Unexpected visitor","Propose a solution that two people support.","Get invited to the next get-together.","Overly friendly.","Don’t point out that you arrived after everyone else.","You arrived a minute before it happened and barely know anyone."]
+]};
+events.brokenTV=["Родители уже припарковались.","Обнаруживается гарантийный талон.","Один из друзей вспоминает, что снимал происходящее на телефон."];
+eventsEN.brokenTV=["The parents have already parked outside.","Someone finds the warranty card.","One friend remembers filming the incident on their phone."];
+sceneBriefings.brokenTV=[["Родители уехали на выходные и запретили приглашать гостей. Во время встречи друзей колонка упала на телевизор и разбила его. Родители неожиданно сообщили, что скоро вернутся.","Что вы расскажете родителям и кто поможет разобраться с ремонтом?"],["The host’s parents went away for the weekend and banned guests. During a get-together a speaker fell onto the TV and broke it. The parents have just said they’ll be back soon.","What will you tell the parents, and who will help sort out repairs?"]];
+openingLines.brokenTV=[0,"Родители уже едут. Что я им скажу, когда они увидят экран?","My parents are on their way. What do I tell them when they see the screen?"];
+fixedCasts.brokenTV=[0,1,2,3];
+
+scenes.push({id:"groupPitch", icon:"🎓", title:"Сдача группового проекта",
+  prompt:"Четыре студента должны через несколько минут защищать совместный проект. Презентация содержит ошибки, роли не распределены, один из студентов совершенно не знает тему.",
+  roles:[
+  ["💻","Автор проекта","Распределить конкретные обязанности по подготовке или выступлению между остальными участниками.","Получить признание своего главного вклада от двух человек.","Раздражительный, командующий.","Нельзя угрожать удалением проекта.","Ты собрал проект из разрозненных материалов за одну ночь."],
+  ["😎","Прогульщик","Получить готовый текст или подробное объяснение своего выступления.","Добиться, чтобы кто-нибудь назвал тебя полезным участником команды.","Самоуверенный, убедительно говоришь полную ерунду.","Нельзя признавать незнание темы.","Ты пропустил все встречи и впервые видишь тему проекта."],
+  ["📚","Отличник","Добиться согласия двух участников исправить две конкретные ошибки.","Получить право выбрать очередность своего выступления.","Педантичный.","Перед поддержкой чужой идеи необходимо задать уточняющий вопрос.","Ты заметил, что сумма в таблице неверна, а у графика перепутаны оси."],
+  ["📋","Староста","Организовать порядок выступлений и получить согласие двух участников.","Добиться предложения отвечать на вопросы от лица группы.","Властный.","Нельзя критиковать преподавателя.","Ты записал группу на защиту и отвечаешь за регламент."]
+]});
+scenesEN.groupPitch={title:"The Group Presentation", prompt:"Four students have minutes to go before presenting a group project. The slides contain errors, nobody knows who’s speaking when and one student knows nothing about the topic.",
+  roles:[
+  ["💻","Project author","Give each of the others a specific job preparing or presenting the project.","Get two people to acknowledge that you did most of the work.","Irritable and bossy.","Don’t threaten to delete the project.","You spent all night turning everyone’s notes into a project."],
+  ["😎","Serial absentee","Get a script or a detailed explanation of what you need to say.","Get someone to call you a useful team member.","Overconfident. You make nonsense sound convincing.","Don’t admit you know nothing about the topic.","You missed every meeting and have only just seen the topic."],
+  ["📚","Top student","Get two teammates to agree to fix two specific errors.","Secure the right to choose your own speaking slot.","Meticulous.","Ask a clarifying question before backing anyone else’s idea.","You spotted an incorrect total and swapped axes on a graph."],
+  ["📋","Class rep","Set a speaking order and get two people to agree to it.","Get someone to suggest you take questions for the group.","Authoritative.","Don’t criticise the lecturer.","You booked the group’s slot and are in charge of timing."]
+]};
+events.groupPitch=["Преподаватель собирается задавать индивидуальные вопросы.","Время выступления сокращается вдвое.","Последний слайд оказывается от другой презентации."];
+eventsEN.groupPitch=["The lecturer plans to question each student individually.","Your presentation time is cut in half.","The last slide is from a different presentation."];
+sceneBriefings.groupPitch=[["Четыре студента должны через несколько минут защищать совместный проект. Презентация содержит ошибки, роли не распределены, один из студентов совершенно не знает тему.","Какие ошибки вы успеете исправить? Распределите части выступления и решите, кто ответит на вопросы."],["Four students have minutes to go before presenting a group project. The slides contain errors, nobody knows who’s speaking when and one student knows nothing about the topic.","Which mistakes can you fix in time? Divide up the talk and decide who will take questions."]];
+openingLines.groupPitch=[0,"Мы следующие. Кто сейчас откроет слайды, а кто начнёт выступление?","We’re up next. Who’s opening the slides and who’s going to speak first?"];
+fixedCasts.groupPitch=[0,1,2,3];
+
+scenes.push({id:"doubleDate", icon:"💞", title:"Двойное свидание",
+  prompt:"Четыре человека собрались в кафе на двойное свидание. Неожиданно появляется бывший партнёр одного из участников. Он утверждает, что его тоже пригласили.",
+  roles:[
+  ["🗓️","Организатор встречи","Получить поддержку трёх человек для предложенного плана продолжения вечера.","Организовать следующую встречу компании.","Дипломатичный.","Нельзя прямо просить кого-либо уйти.","Ты свёл две пары и обещал всем спокойный вечер."],
+  ["🤐","Человек с прошлым","Дважды успешно перевести разговор с личных отношений на другую тему, которую подхватит другой участник.","Договориться об отдельной встрече с новым знакомым.","Скрытный, сдержанный.","Нельзя отрицать знакомство с неожиданным гостем.","Неожиданный гость — твой бывший партнёр."],
+  ["💬","Новый знакомый","Выяснить два факта об истории знакомства человека с прошлым и неожиданного гостя.","Получить приглашение куда-нибудь вдвоём.","Любопытный, внимательный.","Нельзя напрямую спрашивать, встречались ли они.","Тебе нравится человек с прошлым."],
+  ["🫢","Любитель сплетен","Спровоцировать обсуждение двух общих воспоминаний бывших партнёров.","Добиться, чтобы кто-нибудь начал выяснять, кто пригласил пятого участника.","Провокатор.","Нельзя самостоятельно рассказывать о прошлых отношениях участников.","Именно ты тайно отправил пятому участнику адрес кофейни."],
+  ["🚪","Неожиданный гость","Получить от двух человек предложение остаться или присоединиться к дальнейшим планам.","Добиться, чтобы кто-нибудь вспомнил положительный момент из вашего общего прошлого.","Саркастичный, демонстративно спокойный.","Нельзя показывать приглашение, пока кто-нибудь не усомнится в его существовании.","Ты получил адрес кофейни и решил, что тебя действительно пригласили."]
+]});
+scenesEN.doubleDate={title:"Double Date", prompt:"Four people meet for a double date at a café. Someone’s ex turns up unexpectedly and claims to have been invited too.",
+  roles:[
+  ["🗓️","Date planner","Get three people to back your plan for the rest of the evening.","Arrange the group’s next get-together.","Diplomatic.","Don’t directly ask anyone to leave.","You brought the two couples together and promised a quiet evening."],
+  ["🤐","Person with a past","Twice steer the conversation away from relationships and get someone else to pick up the new topic each time.","Arrange a separate meeting with the new acquaintance.","Guarded and reserved.","Don’t deny knowing the unexpected guest.","The unexpected guest is your ex."],
+  ["💬","New acquaintance","Learn two facts about how the person with a past and the unexpected guest came to know each other.","Get invited out one-on-one.","Curious and attentive.","Don’t ask directly if they used to date.","You’re attracted to the person with a past."],
+  ["🫢","Gossip","Get the exes talking about two shared memories.","Get someone to start asking who invited the fifth person.","Provocative.","Don’t tell the others about anyone’s past relationships yourself.","You secretly sent the fifth person the café address."],
+  ["🚪","Unexpected guest","Get two people to invite you to stay or join their plans for later.","Get someone to recall a happy moment from your shared past.","Sarcastic and conspicuously calm.","Don’t show the invitation until someone questions whether it exists.","You received the café address and assumed you really were invited."]
+]};
+events.doubleDate=["Официант сообщает, что столик бронировали на пятерых.","Появляется старая совместная фотография бывших партнёров.","Официант предлагает пересесть за два отдельных столика."];
+eventsEN.doubleDate=["The waiter says the table was booked for five.","An old photo of the former couple surfaces.","The waiter offers to move you to two separate tables."];
+sceneBriefings.doubleDate=[["Четыре человека собрались в кафе на двойное свидание. Неожиданно появляется бывший партнёр одного из участников. Он утверждает, что его тоже пригласили.","За столом теперь пятеро. Как продолжить вечер и кто с кем останется?"],["Four people meet for a double date at a café. Someone’s ex turns up unexpectedly and claims to have been invited too.","There are now five of you. How will the evening go, and who will stay together?"]];
+openingLines.doubleDate=[0,"Так… Подвинемся или сначала разберёмся, кто с кем сегодня встречается?","So… should we make room or work out who’s meeting whom first?"];
+fixedCasts.doubleDate=[0,1,2,3,4];
+
+scenes.push({id:"flatRental", icon:"🔑", title:"Сняли квартиру на сутки",
+  prompt:"Пятеро друзей арендовали квартиру на выходные. После жалобы соседей приезжает собственник и требует объяснений. Под угрозой дальнейшее проживание и возврат залога.",
+  roles:[
+  ["🔑","Арендатор","Разработать план урегулирования конфликта, который поддержат три участника.","Получить от двух друзей обещание разделить возможную потерю залога.","Нервный дипломат.","Нельзя обвинять собственника.","Договор на твоё имя, залог тоже внёс ты."],
+  ["🏢","Собственник","Добиться от трёх гостей конкретных обязательств по соблюдению порядка.","Получить добровольное предложение дополнительной уборки или компенсации.","Холодный, официальный.","Нельзя повышать голос.","Соседи уже жаловались тебе на предыдущих жильцов."],
+  ["🔊","Виновник шума","Убедить двух человек поддержать предложенный тобой способ избежать дальнейших жалоб.","Добиться, чтобы кто-нибудь выступил в твою защиту.","Беззаботный шутник.","Нельзя отрицать факт громкой музыки.","Именно ты включил музыку слишком громко."],
+  ["🧹","Перфекционист","Распределить три обязанности по уборке.","Получить назначение ответственным за проверку чистоты.","Командир.","Нельзя предлагать денежную компенсацию.","Ты сфотографировал квартиру при въезде и помнишь каждую деталь."],
+  ["🥱","Уставший гость","Получить поддержку двух участников для добровольного досрочного отъезда желающих.","Найти человека, который согласится поехать вместе с тобой.","Пессимист.","Нельзя говорить, что ты устал или хочешь спать.","После ночной смены ты рассчитывал на тихий вечер."],
+  ["🧳","Друг из другого города","Получить конкретное предложение о месте для ночлега.","Добиться предложения остаться ещё на один день.","Добродушный, жалостливый.","Нельзя прямо говорить, что тебе негде ночевать.","Тебе негде переночевать."]
+]});
+scenesEN.flatRental={title:"A One-Night Rental", prompt:"Five friends rent a flat for a weekend getaway. The owner arrives after a noise complaint and wants an explanation. The group may lose both the flat and the deposit.",
+  roles:[
+  ["🔑","Lead tenant","Devise a plan to settle the dispute that three people support.","Get two friends to promise to share any loss of the deposit.","A nervous diplomat.","Don’t blame the owner.","You signed the agreement and paid the deposit."],
+  ["🏢","Owner","Get three guests to make specific commitments to keeping things in order.","Get someone to volunteer extra cleaning or compensation.","Cold and formal.","Don’t raise your voice.","Neighbours have complained to you about previous guests."],
+  ["🔊","Noisy guest","Get two people to back your way of preventing further complaints.","Get someone to speak up for you.","A carefree joker.","Don’t deny the music was loud.","You turned the music up too loud."],
+  ["🧹","Perfectionist","Assign three cleaning tasks.","Get appointed to check that everything is clean.","Commanding.","Don’t offer financial compensation.","You took photos on arrival and remember every detail."],
+  ["🥱","Tired guest","Get two people to support letting anyone who wants to leave early do so.","Find someone willing to travel back with you.","Pessimistic.","Don’t say you’re tired or sleepy.","You were counting on a quiet evening after a night shift."],
+  ["🧳","Out-of-town friend","Get a concrete offer of a place to spend the night.","Get invited to stay an extra day.","Kind and a little pitiful.","Don’t say outright that you have nowhere to sleep.","You have nowhere else to sleep tonight."]
+]};
+events.flatRental=["Сосед продолжает жаловаться даже после выключения музыки.","Под диваном обнаруживается неизвестное пятно.","Следующий арендатор отменяет бронирование."];
+eventsEN.flatRental=["A neighbour keeps complaining even after the music stops.","A mystery stain turns up under the sofa.","The next guest cancels their booking."];
+sceneBriefings.flatRental=[["Пятеро друзей арендовали квартиру на выходные. После жалобы соседей приезжает собственник и требует объяснений. Под угрозой дальнейшее проживание и возврат залога.","Что изменится прямо сейчас? Договоритесь об условиях проживания и о том, что будет с залогом."],["Five friends rent a flat for a weekend getaway. The owner arrives after a noise complaint and wants an explanation. The group may lose both the flat and the deposit.","What changes right now? Agree on terms for staying and what happens to the deposit."]];
+openingLines.flatRental=[0,"Давайте по порядку. На что пожаловались соседи и что мы можем исправить прямо сейчас?","Let’s start at the beginning. What did the neighbours complain about and what can we fix right now?"];
+fixedCasts.flatRental=[0,1,2,3,4,5];
+
+scenes.push({id:"spoiledParty", icon:"🎁", title:"Кто испортил сюрприз?",
+  prompt:"Пятеро друзей несколько недель готовили неожиданную вечеринку. Именинник приходит и сообщает, что давно обо всём знал. Начинается расследование.",
+  roles:[
+  ["🎂","Именинник","Добиться, чтобы два человека рассказали о своих действиях, которые могли раскрыть сюрприз.","Выяснить примерную стоимость подарка.","Загадочный.","Нельзя раскрывать настоящий источник информации до последней минуты.","Ты случайно увидел уведомление на телефоне лучшего друга."],
+  ["🎈","Организатор","Собрать три разные версии утечки информации.","Получить благодарность лично от именинника.","Эмоциональный.","Нельзя первым обвинять конкретного человека.","Ты неделями согласовывал детали в общем чате."],
+  ["🗣️","Болтливый друг","Добиться, чтобы два человека признали существование других источников утечки.","Выяснить, запомнил ли именинник разговор об одежде.","Разговорчивый, постоянно оправдываешься.","Нельзя отрицать обсуждение планов на день рождения.","Ты случайно спросил именинника, какую одежду он собирается надеть на вечеринку."],
+  ["📦","Ответственный за подарок","Убедить двух участников, что информация о подарке не раскрывает всех подробностей вечеринки.","Получить поддержку идеи вручить подарок прямо сейчас.","Рациональный.","Нельзя раскрывать содержимое подарка.","Ты указал номер именинника для уведомлений о доставке."],
+  ["📱","Лучший друг","Выяснить, кто оставлял телефон рядом с именинником или показывал ему переписку.","Добиться, чтобы кто-нибудь защитил болтливого друга.","Прямолинейный.","Нельзя показывать собственный телефон.","Ты оставлял телефон рядом с именинником. Не знаешь, видел ли он экран."],
+  ["🕊️","Миротворец","Получить поддержку трёх человек для конкретного праздничного занятия после расследования.","Организовать общую фотографию.","Оптимистичный.","Нельзя обвинять людей даже в шутку.","Ты приготовил игры и не хочешь, чтобы вечер ушёл на споры."]
+]});
+scenesEN.spoiledParty={title:"Who Spoiled the Surprise?", prompt:"Five friends spend weeks planning a surprise party. The birthday guest walks in and announces they’ve known about it for ages. The investigation begins.",
+  roles:[
+  ["🎂","Birthday guest","Get two people to explain what they did that might have given the surprise away.","Find out roughly how much the gift cost.","Mysterious.","Don’t reveal the real source until the final minute.","You accidentally saw a notification on your best friend’s phone."],
+  ["🎈","Party planner","Collect three different theories about the leak.","Get a personal thank-you from the birthday guest.","Emotional.","Don’t be the first to accuse a specific person.","You spent weeks coordinating the party in a group chat."],
+  ["🗣️","Chatty friend","Get two people to acknowledge other sources of the leak.","Find out whether the birthday guest remembers the clothing conversation.","Talkative and constantly making excuses.","Don’t deny discussing birthday plans.","You accidentally asked the birthday guest what they were wearing to the party."],
+  ["📦","Gift coordinator","Convince two people that knowing about the gift doesn’t give away all the party details.","Get support for giving the gift right now.","Rational.","Don’t reveal what’s inside the gift.","You entered the birthday guest’s number for delivery alerts."],
+  ["📱","Best friend","Find out who left a phone near the birthday guest or showed them messages.","Get someone to defend the chatty friend.","Blunt.","Don’t show anyone your phone.","You left your phone near the birthday guest. You don’t know if they saw the screen."],
+  ["🕊️","Peacemaker","Get three people to back a specific party activity for after the investigation.","Organise a group photo.","Optimistic.","Don’t accuse anyone, even as a joke.","You prepared party games and don’t want to spend the evening arguing."]
+]};
+events.spoiledParty=["Приходит уведомление о доставке подарка.","Выясняется название общего чата «Сюрприз для именинника».","Именинник должен дать одну правдивую подсказку без раскрытия конкретного человека."];
+eventsEN.spoiledParty=["A delivery notification arrives for the gift.","The group chat turns out to be called “Birthday Surprise”.","The birthday guest must give one truthful clue without identifying anyone."];
+sceneBriefings.spoiledParty=[["Пятеро друзей несколько недель готовили неожиданную вечеринку. Именинник приходит и сообщает, что давно обо всём знал. Начинается расследование.","Когда сюрприз перестал быть тайной? Сравните версии, а потом решите, как отметить праздник."],["Five friends spend weeks planning a surprise party. The birthday guest walks in and announces they’ve known about it for ages. The investigation begins.","When did the surprise stop being a secret? Compare theories, then decide how to celebrate."]];
+openingLines.spoiledParty=[1,"Так, свечи пока не зажигаем. С какого момента ты всё знал?","Hold the candles. How long have you known about this?"];
+fixedCasts.spoiledParty=[0,1,2,3,4,5];
+
+scenes.push({id:"dreamTrip", icon:"🏖️", title:"Отпуск мечты",
+  prompt:"Семеро друзей впервые собираются вместе на отдых. Сегодня заканчивается действие скидок на путёвки. Необходимо обсудить направление, бюджет, жильё и развлечения. Условные варианты: Сочи — 45 000 рублей. Турция — 75 000 рублей. Дубай — 110 000 рублей.",
+  roles:[
+  ["📅","Организатор","Организовать голосование минимум пяти человек после обсуждения всех направлений.","Получить поддержку трёх человек в назначении тебя ответственным за бронирование.","Деловой, нетерпеливый.","Нельзя первым предлагать направление.","Ты собрал предложения туроператора и следишь за сроками."],
+  ["💰","Экономный студент","Добиться рассмотрения варианта до 50 000 рублей и поддержки двух человек.","Убедить кого-нибудь отказаться от одного необязательного расхода.","Экономный, практичный.","Нельзя говорить о нехватке денег.","Твой бюджет составляет максимум 50 000 рублей."],
+  ["🛎️","Любитель роскоши","Добиться включения двух дополнительных удобств в требования к жилью.","Получить поддержку идеи отдельных номеров для желающих.","Высокомерный, требовательный.","Нельзя предлагать оплатить поездку другим людям.","В прошлый отпуск ты делил тесный номер с друзьями."],
+  ["🥾","Любитель активного отдыха","Найти двух желающих участвовать в двух предложенных тобой активностях.","Получить право самостоятельно спланировать один день отдыха.","Энергичный.","Нельзя поддерживать направление исключительно из-за стоимости.","Ты уже подобрал маршруты и экскурсии для компании."],
+  ["🏝️","Уставший работяга","Добиться включения двух свободных дней без обязательных мероприятий.","Убедить двух человек поддержать питание «всё включено».","Флегматичный.","Нельзя говорить, что тебе лень.","Ты месяц работал без выходных и мечтаешь о передышке."],
+  ["📷","Блогер","Добиться включения в программу двух красивых мест.","Найти человека, который согласится регулярно тебя фотографировать.","Артистичный.","Нельзя упоминать социальные сети.","Ты собираешь серию снимков из путешествий."],
+  ["🛂","Человек с секретом","Получить поддержку двух человек для поездки внутри страны или переноса дат путешествия.","Добиться, чтобы кто-нибудь самостоятельно поднял вопрос проверки документов.","Уклончивый, изобретательный.","Нельзя раскрывать собственные проблемы с документами.","У тебя закончился загранпаспорт."]
+]});
+scenesEN.dreamTrip={title:"Dream Holiday", prompt:"Seven friends are planning their first holiday together. Package discounts expire today. Discuss the destination, budget, accommodation and activities. Sochi — 45,000 roubles. Turkey — 75,000 roubles. Dubai — 110,000 roubles.",
+  roles:[
+  ["📅","Trip organiser","After discussing every destination, hold a vote with at least five people voting.","Get three people to back putting you in charge of booking.","Businesslike and impatient.","Don’t be the first to suggest a destination.","You collected the offers and are watching the deadline."],
+  ["💰","Thrifty student","Get an option costing up to 50,000 roubles considered and backed by two people.","Convince someone to drop an optional expense.","Frugal and practical.","Don’t say you’re short of money.","Your limit is 50,000 roubles."],
+  ["🛎️","Luxury lover","Add two extra amenities to the accommodation requirements.","Get support for separate rooms for those who want them.","Haughty and demanding.","Don’t offer to pay for anyone else’s trip.","Last time you shared a cramped room with friends."],
+  ["🥾","Adventure seeker","Find two people willing to join you for two activities you propose.","Win the right to plan one day yourself.","Energetic.","Don’t support a destination solely because of its price.","You’ve already looked up hikes and excursions."],
+  ["🏝️","Overworked friend","Secure two free days with no compulsory activities.","Get two people to back all-inclusive meals.","Laid-back.","Don’t say you feel lazy.","You worked a month without a day off and need a break."],
+  ["📷","Travel blogger","Get two scenic spots onto the itinerary.","Find someone willing to take photos of you regularly.","Theatrical.","Don’t mention social media.","You’re putting together a series of travel photos."],
+  ["🛂","Friend with a secret","Get two people to back a domestic trip or a change of dates.","Get someone else to bring up checking travel documents unprompted.","Evasive and resourceful.","Don’t reveal your own document problems.","Your passport has expired."]
+]};
+events.dreamTrip=["Стоимость Турции уменьшается на 20 000 рублей.","В Сочи появляется вариант жилья с бассейном.","Туроператор предлагает перенести поездку на месяц с сохранением скидки."];
+eventsEN.dreamTrip=["The Turkey package drops by 20,000 roubles.","A place with a pool becomes available in Sochi.","The tour operator offers to postpone the trip by a month and keep the discount."];
+sceneBriefings.dreamTrip=[["Семеро друзей впервые собираются вместе на отдых. Сегодня заканчивается действие скидок на путёвки. Необходимо обсудить направление, бюджет, жильё и развлечения.","Условные варианты:\nСочи — 45 000 рублей.\nТурция — 75 000 рублей.\nДубай — 110 000 рублей.","Обсудите все три варианта до конца скидки. Какие условия для вас обязательны?"],["Seven friends are planning their first holiday together. Package discounts expire today. Discuss the destination, budget, accommodation and activities.","Sochi — 45,000 roubles. Turkey — 75,000 roubles. Dubai — 110,000 roubles.","Compare all three packages before the discount expires. What are your must-haves?"]];
+openingLines.dreamTrip=[0,"Пока скидки действуют, давайте решим, что каждому важно. Кто начнёт?","While the discounts last, let’s hear what matters to everyone. Who’s first?"];
+fixedCasts.dreamTrip=[0,1,2,3,4,5,6];
+
+scenes.push({id:"weddingCrisis", icon:"💍", title:"Свадьба под угрозой",
+  prompt:"До начала свадьбы остаётся совсем немного времени. Перепутано оформление зала, диджей получил неправильный плейлист, а приглашённых оказалось больше, чем предусмотрено мест.",
+  roles:[
+  ["👰","Невеста","Добиться согласования двух изменений в оформлении.","Получить извинения от одного из организаторов праздника.","Эмоциональная, требовательная.","Нельзя предлагать отменить свадьбу.","Ты месяцами подбирала цвета и цветы для зала."],
+  ["🤵","Жених","Получить поддержку четырёх человек для конкретного плана начала мероприятия.","Решить одну проблему без дополнительных расходов.","Спокойный миротворец.","Нельзя критиковать невесту.","Ты обещал, что праздник начнётся вовремя."],
+  ["📋","Организатор","Предложить два компромиссных решения, каждое из которых поддержат два участника.","Получить положительную оценку своей работы.","Суетливый, находчивый.","Нельзя обвинять молодожёнов.","Ты случайно перепутал два свадебных заказа."],
+  ["💐","Мама невесты","Добиться согласования плана размещения дополнительных гостей.","Получить поддержку идеи посадить тебя рядом с молодожёнами.","Властная.","Нельзя первой признавать, кто пригласил дополнительных гостей.","Ты пригласила дополнительных родственников без предупреждения."],
+  ["🤝","Папа жениха","Добиться поддержки трёх участников для требования скидки или бесплатной услуги.","Получить право произнести одну из первых двух поздравительных речей.","Авторитетный переговорщик.","Нельзя предлагать отменить мероприятие.","Ты помогал согласовать смету с рестораном."],
+  ["🎧","Диджей","Собрать музыкальные пожелания трёх человек и согласовать новую музыкальную программу.","Получить предложение самостоятельно выбрать первый трек.","Артистичный.","Нельзя первым обвинять организатора.","Ты только что сверил плейлист с пожеланиями пары."],
+  ["🪑","Администратор ресторана","Получить поддержку трёх человек для предложенного варианта размещения гостей в пределах вместимости помещений.","Убедить кого-нибудь рассмотреть дополнительную услугу ресторана.","Официальный, принципиальный.","Нельзя соглашаться на превышение вместимости зала.","Ты отвечаешь за рассадку и знаешь вместимость каждого зала."],
+  ["🎤","Свидетель","Организовать решение двух разных проблем, привлекая к каждой хотя бы одного участника.","Получить право провести открывающую часть мероприятия.","Инициативный, самоуверенный.","Нельзя первым предлагать решения с дополнительными расходами.","Ты готовил тост и вызвался помогать за кулисами."]
+]});
+scenesEN.weddingCrisis={title:"Wedding in Jeopardy", prompt:"The wedding is about to start. The venue has the wrong decorations, the DJ has the wrong playlist and there are more guests than seats.",
+  roles:[
+  ["👰","Bride","Get agreement on two changes to the decorations.","Receive an apology from someone organising the wedding.","Emotional and demanding.","Don’t suggest cancelling the wedding.","You spent months picking colours and flowers for the venue."],
+  ["🤵","Groom","Get four people to back a specific plan for starting the celebration.","Solve one problem at no extra cost.","A calm peacemaker.","Don’t criticise the bride.","You promised the celebration would start on time."],
+  ["📋","Wedding planner","Propose two compromises and get two people to back each one.","Get positive feedback on your work.","Flustered but resourceful.","Don’t blame the couple.","You accidentally mixed up two wedding orders."],
+  ["💐","Bride’s mother","Get agreement on a seating plan for the extra guests.","Get support for seating you next to the newlyweds.","Domineering.","Don’t be the first to admit who invited the extra guests.","You invited extra relatives without telling anyone."],
+  ["🤝","Groom’s father","Get three people to back demanding a discount or a free service.","Secure one of the first two wedding speeches for yourself.","An authoritative negotiator.","Don’t suggest cancelling the event.","You helped negotiate the budget with the restaurant."],
+  ["🎧","DJ","Collect music requests from three people and agree on a new set list.","Get someone to suggest you choose the first track yourself.","Theatrical.","Don’t be the first to blame the planner.","You just checked the playlist against the couple’s wishes."],
+  ["🪑","Restaurant manager","Get three people to back your seating proposal within the rooms’ capacity limits.","Persuade someone to consider an extra restaurant service.","Formal and firm.","Don’t agree to exceed the hall’s capacity.","You handle seating and know each room’s capacity."],
+  ["🎤","Best man","Coordinate solutions to two different problems, involving at least one other person in each.","Secure the right to host the opening of the celebration.","Proactive and overconfident.","Don’t be the first to propose solutions that cost extra.","You prepared a toast and volunteered to help behind the scenes."]
+]};
+events.weddingCrisis=["Приезжает машина с правильными украшениями, но установка займёт время.","Двое гостей сообщают, что не смогут приехать.","Освобождается соседнее помещение ресторана."];
+eventsEN.weddingCrisis=["The right decorations arrive, but setting them up will take time.","Two guests say they can’t make it.","An adjoining room at the restaurant becomes available."];
+sceneBriefings.weddingCrisis=[["До начала свадьбы остаётся совсем немного времени. Перепутано оформление зала, диджей получил неправильный плейлист, а приглашённых оказалось больше, чем предусмотрено мест.","Что нужно исправить до начала и что может подождать? Решите, где сядут гости и как открыть праздник."],["The wedding is about to start. The venue has the wrong decorations, the DJ has the wrong playlist and there are more guests than seats.","What needs fixing before you start and what can wait? Decide where guests will sit and how to open the celebration."]];
+openingLines.weddingCrisis=[1,"Гости уже собираются. С чего начнём, чтобы никто не остался стоять?","Guests are arriving. What do we do first so nobody’s left standing?"];
+fixedCasts.weddingCrisis=[0,1,2,3,4,5,6,7];
+
+scenes.push({id:"timeCapsule", icon:"📬", title:"Последний день в школе",
+  prompt:"В последний школьный день из кабинета пропадает капсула времени с письмами учеников, написанными пять лет назад. Сегодня её должны были торжественно открыть. В кабинете остаются восемь человек, которые пытаются выяснить, что произошло.",
+  roles:[
+  ["📖","Классный руководитель","Установить три достоверных факта о перемещениях капсулы.","Добиться добровольного признания от человека, который перемещал капсулу или коробку.","Строгий, сдержанный.","Нельзя угрожать наказанием.","Ты хранил письма класса пять лет и готовил церемонию открытия."],
+  ["📋","Староста","Установить, что происходило в кабинете после твоего ухода, получив информацию от двух человек.","Получить благодарность за организацию выпускного.","Ответственный.","Нельзя отрицать перемещение капсулы.","Утром ты перенёс капсулу со шкафа на учительский стол."],
+  ["🤡","Школьный шутник","Выяснить последнее известное местонахождение коробки.","Добиться, чтобы кто-нибудь назвал произошедшее безобидной шуткой или случайностью.","Весёлый, постоянно отшучиваешься.","Нельзя первым сообщать, что капсула внутри коробки. Можно признаться, если кто-либо выдвинет такую версию.","Ты спрятал капсулу в коробку с украшениями ради розыгрыша. Позже коробку кто-то унёс."],
+  ["🎀","Ответственный за украшения","Восстановить дальнейший путь коробки после передачи фотографу.","Найти двух желающих помочь с уборкой.","Исполнительный, рассеянный.","Нельзя упоминать фотографа до начала обсуждения украшений или коробки.","Ты отнёс коробку в актовый зал и передал фотографу. О капсуле ничего не знаешь."],
+  ["📸","Фотограф","Договориться с четырьмя участниками о проведении общей фотографии после обсуждения.","Добиться выбора школьного кабинета для фотографии.","Творческий, невнимательный.","Прежде чем рассказывать о перемещённых предметах, необходимо выяснить, почему ими интересуются.","Ты поставил коробку в школьную гардеробную, поскольку она мешала фотографировать."],
+  ["💌","Выпускник с секретом","Получить поддержку трёх человек в вопросе добровольного чтения писем вслух.","Добиться, чтобы кто-нибудь первым рассказал о содержании собственного письма.","Застенчивый.","Нельзя раскрывать содержание своего письма.","Пять лет назад ты написал признание в симпатии к однокласснику."],
+  ["🔎","Любитель расследований","Построить обоснованную версию произошедшего, связав показания трёх участников.","Выявить противоречие или недостающую деталь в чужой истории и добиться её уточнения.","Подозрительный, разговариваешь как детектив.","Нельзя обвинять человека без двух связанных с ним фактов.","Ты ведёшь записи и любишь сверять чужие версии."],
+  ["🛡️","Лучшая подруга выпускника","Убедить трёх участников поддержать запрет на чтение чужих писем без разрешения.","Добиться, чтобы кто-нибудь самостоятельно поднял вопрос конфиденциальности писем.","Настойчивая, защищаешь окружающих.","Нельзя раскрывать чужие секреты.","Ты знаешь о секрете выпускника. В собственном письме ты рассказала личные истории одноклассников."]
+]});
+scenesEN.timeCapsule={title:"Last Day of School", prompt:"On the last day of school, a time capsule holding letters written by students five years ago disappears from the classroom. Today was the grand opening. Eight people stay behind to work out what happened.",
+  roles:[
+  ["📖","Form teacher","Establish three reliable facts about the capsule’s movements.","Get someone who moved the capsule or the box to admit it voluntarily.","Strict and reserved.","Don’t threaten punishment.","You kept the class letters for five years and planned the ceremony."],
+  ["📋","Class rep","Learn what happened in the classroom after you left by getting information from two people.","Get thanked for organising graduation.","Responsible.","Don’t deny moving the capsule.","This morning you moved the capsule from the top of the cupboard to the teacher’s desk."],
+  ["🤡","Class clown","Find out where the box was last known to be.","Get someone to call it a harmless prank or an accident.","Cheerful. You joke your way out of everything.","Don’t be the first to say the capsule is in the box. You may admit it if someone suggests it.","As a prank you hid the capsule in a box of decorations. Someone later took the box away."],
+  ["🎀","Decorations lead","Trace the box’s journey after handing it to the photographer.","Find two people willing to help clean up.","Dutiful but absent-minded.","Don’t mention the photographer until someone starts discussing the decorations or the box.","You took the box to the assembly hall and handed it to the photographer. You know nothing about the capsule."],
+  ["📸","Photographer","Get four people to agree to a group photo after the discussion.","Get the classroom chosen for the photo.","Creative but inattentive.","Before describing anything you moved, find out why people are asking about it.","You put the box in the school cloakroom because it was in the way of your photos."],
+  ["💌","Graduate with a secret","Get three people to support making it optional to read letters aloud.","Get someone else to be the first to share what they wrote.","Shy.","Don’t reveal what’s in your letter.","Five years ago you wrote about having a crush on a classmate."],
+  ["🔎","Amateur detective","Build a plausible theory by connecting three people’s accounts.","Spot a contradiction or missing detail in someone’s story and get them to clarify it.","Suspicious. You talk like a detective.","Don’t accuse someone without two facts linking them to the case.","You take notes and love comparing people’s accounts."],
+  ["🛡️","Graduate’s best friend","Get three people to back a ban on reading someone else’s letter without permission.","Get someone to raise the issue of letter privacy unprompted.","Persistent and protective.","Don’t reveal other people’s secrets.","You know the graduate’s secret. Your own letter contains personal stories about classmates."]
+]};
+events.timeCapsule=["Появляется фотография кабинета, на которой капсула лежит на учительском столе.","Сотрудник школы вспоминает коробку с украшениями в актовом зале.","Сотрудник гардеробной сообщает о найденной коробке."];
+eventsEN.timeCapsule=["A classroom photo shows the capsule on the teacher’s desk.","A staff member remembers seeing a box of decorations in the assembly hall.","The cloakroom attendant reports finding a box."];
+sceneBriefings.timeCapsule=[["В последний школьный день из кабинета пропадает капсула времени с письмами учеников, написанными пять лет назад. Сегодня её должны были торжественно открыть. В кабинете остаются восемь человек, которые пытаются выяснить, что произошло.","Кто и когда видел капсулу в последний раз? Сопоставьте воспоминания и договоритесь, как поступить с письмами."],["On the last day of school, a time capsule holding letters written by students five years ago disappears from the classroom. Today was the grand opening. Eight people stay behind to work out what happened.","Who last saw the capsule and when? Compare memories and decide how to handle the letters."]];
+openingLines.timeCapsule=[0,"Пять лет ждали этого дня… Кто сегодня видел капсулу своими глазами?","We’ve waited five years for this… Who actually saw the capsule today?"];
+fixedCasts.timeCapsule=[0,1,2,3,4,5,6,7];
+
 function eligibleScenes(n=state.players){return scenes.filter(s=>s.id==='train'||fixedCasts[s.id]?.length===n);}
 function isEligible(id,n=state.players){return eligibleScenes(n).some(s=>s.id===id);}
 function castIndices(id,n=state.players){return fixedCasts[id]?.length===n?fixedCasts[id].slice():id==='train'?Array.from({length:n},(_,i)=>i):[];}
@@ -3250,11 +3490,11 @@ function renderCastPreview() {
 
 const collections = [
   ['all','🎬 Все ситуации','🎬 All scenes',null],
-  ['friends','🏠 Свои люди','🏠 Among friends',['gta6','wedding','parents']],
-  ['everyday','☕ Обычный день','☕ An ordinary day',['store','restaurant','fortune']],
-  ['work','💼 Взрослые дела','💼 Grown-up business',['office','interview','school']],
-  ['away','✈️ Не дома','✈️ Away from home',['airport','hotel']],
-  ['wrong','⚡ Что-то пошло не так','⚡ Something went wrong',['train','bus']],
+  ['friends','🏠 Свои люди','🏠 Among friends',['gta6','wedding','parents',"cafePhoto","doubleDate","spoiledParty"]],
+  ['everyday','☕ Обычный день','☕ An ordinary day',['store','restaurant','fortune',"lostDog"]],
+  ['work','💼 Взрослые дела','💼 Grown-up business',['office','interview','school',"groupPitch","timeCapsule"]],
+  ['away','✈️ Не дома','✈️ Away from home',['airport','hotel',"flatRental","dreamTrip"]],
+  ['wrong','⚡ Что-то пошло не так','⚡ Something went wrong',['train','bus',"brokenTV","weddingCrisis"]],
   ['fantasy','🌌 А что, если…','🌌 What if…',['future']]
 ];
 let folder=null;
@@ -3535,11 +3775,12 @@ if (state.scene==='train') {
   sceneEvents=sceneEvents.slice(0,4+Math.min(2,state.players-3));
 } else if(state.scene!=='gta6'&&state.scene!=='bus'&&state.scene!=='future'&&state.scene!=='fortune'&&state.scene!=='parents') {
   const allowed={store:[0,1,2,3,4],airport:[0,1,2,3],interview:[0,1,2,3,4],restaurant:[0,1,2,3,5],hotel:[0,1,2,3],school:[0,1,2,3,4,5],office:[0,1,2,3,4,5],wedding:[0,1,2,3,4,5]};
-  sceneEvents=sceneEvents.filter((_,i)=>allowed[state.scene].includes(i));
+  if(allowed[state.scene]) sceneEvents=sceneEvents.filter((_,i)=>allowed[state.scene].includes(i));
 }
 let available=sceneEvents.filter(function(e){return !state.usedEvents.includes(e)});
 if(!available.length){state.usedEvents=[];available=sceneEvents.slice()}
-const text=available[Math.floor(Math.random()*available.length)];
+const investigation=state.scene==='timeCapsule'||state.scene==='spoiledParty';
+const text=investigation ? available[0] : available[Math.floor(Math.random()*available.length)];
 state.usedEvents.push(text);updateRound({usedEvents:state.usedEvents});
 $("eventText").textContent=contentEvent(state.scene,text);
 $("eventText").className="event-text";
